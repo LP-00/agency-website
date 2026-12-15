@@ -12,6 +12,11 @@ test("portfolio uses unframed mobile captures and logos align with project headi
       const logo = await project.locator(".project-watermark").boundingBox();
       expect(Math.abs(heading!.y + heading!.height / 2 - logo!.y - logo!.height / 2)).toBeLessThan(2);
     }
+    // Visit every slide, including those outside the horizontal lazy-loading margin.
+    for (const image of await page.locator(".project-gallery img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
     const screenshots = await page.locator(".project-gallery img").evaluateAll(async (images) => {
       return Promise.all((images as HTMLImageElement[]).map(async (image) => {
         await image.decode();
