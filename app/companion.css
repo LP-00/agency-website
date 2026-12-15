@@ -1,283 +1,306 @@
-/* Pip's stage stays still under the finger while the puppet moves. */
-.pip-dock {
+/* One performer, from the large hero stage to a compact navigation strip. */
+:root {
+  --stage-h: 68px;
+}
+html {
+  scroll-padding-top: var(--stage-h);
+}
+#prezzi {
+  scroll-margin-top: 0;
+}
+.jumper:before {
+  display: none;
+}
+.jumper {
+  margin: 18px 0 42px;
+}
+@media (min-width: 800px) {
+  .jumper {
+    margin: 0 0 36px;
+  }
+}
+.pip-stage {
   position: fixed;
-  z-index: 8;
-  width: clamp(72px, 18vw, 94px);
-  aspect-ratio: 1;
-  right: max(clamp(14px, 2.4vw, 32px), env(safe-area-inset-right));
-  bottom: calc(clamp(12px, 1.6vw, 24px) + env(safe-area-inset-bottom));
-  will-change: transform;
-  padding: 0;
-  touch-action: manipulation;
-  border-radius: 14px;
-}
-.pip-dock[data-blocked],
-body:has(.start-form:focus-within) .pip-dock {
-  visibility: hidden;
-  pointer-events: none;
-  opacity: 0;
-}
-.pip-dock[data-travel] {
-  pointer-events: none;
-}
-.pip-dock[data-travel]:not([data-blocked]) {
-  opacity: 0.48;
-}
-body:has(dialog[open]) .pip-dock {
-  opacity: 0;
-  pointer-events: none;
-}
-.pip-dock:focus-visible {
-  outline: 3px solid var(--action);
-  box-shadow: 0 0 0 4px white;
-  outline-offset: 1px;
-}
-.buddy,
-.buddy span,
-.buddy svg {
-  display: block;
-  position: absolute;
-  pointer-events: none;
-}
-.buddy,
-.buddy-body,
-.buddy-visor {
   inset: 0;
-}
-.buddy {
-  isolation: isolate;
-  filter: drop-shadow(0 1px 1px #17112670) drop-shadow(0 3px 4px #18122625);
-}
-.buddy::before {
-  content: "";
-  position: absolute;
-  inset: 90% 15% 1%;
-  border-radius: 100%;
-  background: #281a4e52;
-  filter: blur(2px);
-}
-.buddy-body {
-  transform-origin: 50% 88%;
-}
-.buddy-head {
-  width: 73%;
-  left: 15%;
-  top: 10%;
-  transform-origin: 50% 85%;
-}
-.buddy-head img,
-.buddy svg:not(.buddy-paint) {
-  width: 100%;
-  height: auto;
-}
-.buddy-gaze {
-  transform-origin: 240px 228px;
-  translate: -9px -2px;
-}
-.buddy-arm {
-  width: 26%;
-  left: 11%;
-  top: 20%;
-  aspect-ratio: 42 / 60;
-  transform-origin: 52% 94%;
-  rotate: -125deg;
-}
-.buddy-arm.near {
-  z-index: 1;
-}
-.buddy-arm svg {
-  overflow: visible;
-}
-.buddy-wrist {
-  transform-origin: 21px 34px;
-}
-.buddy-arm.far {
-  left: 62%;
-  rotate: 132deg;
-}
-.buddy-boot {
-  top: 68%;
-  left: 14%;
-  width: 35%;
-  aspect-ratio: 42 / 32;
-  transform-origin: 65% 10%;
-  rotate: 3deg;
-}
-.buddy-boot.far {
-  left: 51%;
-  rotate: -3deg;
-  scale: -1 1;
-}
-.buddy[data-pose="stride"] .buddy-boot.near {
-  rotate: 14deg;
-}
-.buddy[data-pose="stride"] .buddy-boot.far {
-  rotate: -6deg;
-}
-.buddy[data-pose="stride"] .buddy-head {
-  rotate: 7deg;
-}
-.buddy[data-pose="point"] .buddy-arm.near {
-  rotate: -63deg;
-}
-.buddy[data-pose="point"] .buddy-head {
-  rotate: -8deg;
-}
-.buddy[data-pose="point"] .buddy-gaze {
-  translate: -22px 4px;
-}
-.buddy[data-pose="think"] .buddy-head {
-  rotate: -12deg;
-}
-.buddy[data-pose="think"] .buddy-gaze {
-  translate: -18px -7px;
-}
-.buddy[data-pose="think"] .buddy-arm.near {
-  rotate: -96deg;
-}
-.buddy[data-pose="think"] .near .buddy-wrist {
-  rotate: 38deg;
-}
-.buddy[data-pose="hello"] .buddy-arm.near,
-.pip-dock:is(:hover, :focus-visible) .buddy-arm.near {
-  rotate: -43deg;
-}
-.buddy[data-pose="hello"] .near .buddy-wrist,
-.pip-dock:is(:hover, :focus-visible) .near .buddy-wrist {
-  rotate: 28deg;
-}
-.buddy .buddy-hint {
-  font: 760 clamp(12px, 1.4vw, 14px)/1 var(--type);
+  pointer-events: none;
+  z-index: 9;
+  font-family: var(--type);
   color: var(--ink);
-  background: var(--lime);
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  padding: 3px 7px;
-  bottom: -5px;
-  left: 50%;
-  translate: -50% 0;
-  rotate: -4deg;
+}
+.pip-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--stage-h);
+  background: var(--lilac);
+  border-bottom: 2px solid;
+  transform: translateY(-105%);
+  transition: transform 0.23s var(--ease);
+}
+.pip-slot {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1;
+  left: max(5px, calc(50% - 255px));
+}
+.pip-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 400px;
+  height: 400px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.pip-dock {
+  position: absolute;
+  inset: 0;
+  translate: -50% -50%;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.pip-dock :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pip-dock canvas {
   opacity: 0;
 }
-.pip-dock:is(:hover, :focus-visible) .buddy-hint {
+.pip-dock canvas[data-ready] {
   opacity: 1;
 }
-.pip-dock:active .buddy {
+.pip-dock:has([data-ready]) img {
+  visibility: hidden;
+}
+.pip-pad {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 32px;
+  box-shadow: 0 3px 0 #18112647;
+  width: min(calc(100vw - 28px), 336px);
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+.pip-pad button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  padding: 0 7px;
+  min-height: 44px;
+  font: 720 14px/1 var(--type);
+  letter-spacing: -0.03em;
+  border-radius: 40px;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    scale 0.16s;
+  touch-action: manipulation;
+}
+.pip-pad svg {
+  width: 18px;
+  height: 18px;
+}
+.pip-pad .pip-help {
+  display: none;
+}
+.pip-pad .pip-volume {
+  flex: 0 0 44px;
+  background: #ffffff1a;
+}
+.pip-pad [data-control="voice"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+.pip-pad button:active {
   scale: 0.93;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .pip-dock {
-    transition:
-      opacity 0.16s ease,
-      visibility 0.16s;
-  }
-  .buddy {
-    animation: buddy-arrive 0.56s ease-out;
-    transition: scale 0.14s;
-  }
-  .buddy .buddy-head,
-  .buddy-boot,
-  .buddy-wrist,
-  .buddy-arm {
-    transition: rotate 0.52s cubic-bezier(0.33, 0, 0.2, 1);
-  }
-  .buddy-head {
-    animation: buddy-nod 3.8s 0.14s ease-in-out;
-  }
-  .buddy-gaze {
-    transition: translate 0.25s;
-    animation: buddy-blink 4.2s ease-in-out;
-  }
-  .pip-dock[data-greet] .buddy .buddy-arm.near {
-    rotate: -42deg;
-  }
-  .pip-dock[data-greet] .buddy .near .buddy-wrist {
-    rotate: 22deg;
-  }
-  .pip-dock[data-greet] .near .buddy-wrist {
-    animation: buddy-wave 1.35s 0.35s ease-in-out;
-  }
-  .buddy-hint {
-    animation: buddy-label 3.7s ease-out;
-    transition: opacity 0.16s;
-  }
-  .pip-dock[data-moving="up"] .buddy-gaze {
-    translate: -10px -12px;
-  }
-  .pip-dock[data-moving="down"] .buddy-gaze {
-    translate: -10px 12px;
-  }
-  .pip-dock[data-moving] .buddy-arm.far {
-    rotate: 65deg;
-  }
+.pip-pad button[aria-pressed="true"],
+.pip-stage[data-action="jump"] [data-control="jump"] {
+  background: #ffbedb;
+  color: var(--ink);
 }
-@keyframes buddy-arrive {
-  0% {
-    transform: translate(30%, 35%) rotate(18deg);
-    opacity: 0;
+.pip-stage :focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+.pip-pad button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 0;
+}
+.pip-stage[data-docked] .pip-strip {
+  transform: none;
+}
+.pip-stage[data-docked] .pip-pad {
+  translate: 0 -50%;
+  top: calc(var(--stage-h) / 2 - 1px);
+  left: max(76px, calc(50% - 176px));
+  width: min(calc(100vw - 84px), 430px);
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border: none;
+  gap: 5px;
+}
+.pip-stage[data-docked] button.pip-help {
+  display: flex;
+}
+.pip-stage[data-docked] .pip-pad button {
+  flex-direction: column;
+  gap: 2px;
+  background: var(--ink);
+  padding: 3px;
+  font-size: 12px;
+  border-radius: 14px;
+  min-height: 47px;
+}
+.pip-stage[data-docked] .pip-pad [data-control="voice"] {
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+}
+.pip-stage[data-docked] .pip-pad button[aria-pressed="true"],
+.pip-stage[data-docked][data-action="jump"] .pip-pad [data-control="jump"] {
+  background: #ffbedb;
+  color: var(--ink);
+}
+.pip-stage[data-docked] .pip-pad .pip-volume {
+  color: var(--ink);
+  background: transparent;
+}
+.pip-stage[data-docked] .pip-volume svg {
+  width: 22px;
+  height: 22px;
+}
+.pip-stage:not([data-placed]) {
+  visibility: hidden;
+}
+.pip-stage[data-docked] .pip-pad {
+  animation: controls-in 0.24s var(--ease);
+}
+@keyframes controls-in {
+  from {
+    opacity: 0.55;
+    scale: 0.94;
   }
-  45% {
-    transform: translate(-4%, -12%) rotate(-7deg);
+  to {
     opacity: 1;
-  }
-  75% {
-    transform: translateY(3%) rotate(2deg);
+    scale: 1;
   }
 }
-@keyframes buddy-wave {
-  0%,
-  100% {
-    transform: rotate(0);
+.pip-words {
+  pointer-events: none;
+}
+.pip-words:not(:empty) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% 0;
+  width: min(94%, 440px);
+  padding: 10px 15px;
+  border: 2px solid;
+  border-radius: 22px;
+  background: var(--paper);
+  font: 680 16px/1.26 var(--type);
+  text-align: center;
+  box-shadow: 0 3px var(--ink);
+}
+body:has(dialog[open]) .pip-stage {
+  visibility: hidden;
+}
+.pip-stage[data-fallback][data-action="jump"] img {
+  animation: leap 0.74s ease;
+}
+.pip-stage[data-fallback][data-action="dance"] img {
+  animation: hop 0.5s ease-in-out 16;
+}
+@media (min-width: 560px) {
+  .pip-stage[data-docked] .pip-pad button {
+    flex-direction: row;
+    gap: 6px;
+    border-radius: 32px;
+    font-size: 15px;
   }
-  16%,
-  64% {
-    transform: rotate(24deg);
+  .pip-pad {
+    width: 370px;
   }
-  40%,
-  87% {
-    transform: rotate(-23deg);
+  .pip-pad button {
+    font-size: 16px;
   }
 }
-@keyframes buddy-nod {
-  12%,
-  32% {
-    transform: translateY(-4%) rotate(6deg);
+@media (min-width: 940px) {
+  :root {
+    --stage-h: 80px;
   }
-  23%,
-  46% {
-    transform: translateY(1%) rotate(-5deg);
+  .pip-pad {
+    width: min(420px, 40vw);
   }
-  62% {
-    transform: translateY(-3%);
-  }
-  86% {
-    transform: translateY(2%);
+  .pip-pad button {
+    min-height: 48px;
   }
 }
-@keyframes buddy-blink {
-  0%,
-  14%,
-  18%,
-  72%,
-  76%,
-  100% {
-    transform: scaleY(1);
+@media (max-width: 365px) {
+  .pip-pad button {
+    font-size: 13px;
+    padding: 0 4px;
   }
-  16%,
-  74% {
-    transform: scaleY(0.1);
+  .pip-stage[data-docked] .pip-pad {
+    gap: 3px;
+    left: 66px;
+    width: calc(100vw - 69px);
+  }
+  .pip-slot {
+    left: 0;
   }
 }
-@keyframes buddy-label {
-  0%,
-  22%,
-  100% {
-    opacity: 0;
-    transform: translateY(4px);
+@media (max-width: 599px) {
+  .budget {
+    padding-top: 16px;
   }
-  31%,
-  90% {
-    opacity: 1;
-    transform: translateY(0);
+  .budget .money-intro,
+  .budget .price-list {
+    margin-bottom: 10px;
+  }
+  .budget .ticket .payment-stages li {
+    padding-block: 6px;
+  }
+  .budget .ticket .fine {
+    margin: 7px 0;
+  }
+}
+@media (max-width: 799px) and (max-height: 745px) {
+  .poster {
+    padding-top: 10px;
+  }
+  .jumper {
+    width: min(68vw, 35svh);
+    margin: 14px 0 42px;
+  }
+  .lift .header {
+    height: 60px;
+  }
+  .runway {
+    margin-top: 14px;
+  }
+}
+@media (hover: hover) {
+  .pip-stage .pip-pad button:hover {
+    background: #ffbfdb;
+    color: var(--ink);
   }
 }

@@ -1,0 +1,34 @@
+{
+  "inizio": {
+    "text": "Ciao! Sono Pip. Hai un’idea? Facciamo il primo passo insieme!",
+    "envelope": "0001564bfecca5346dddb403cdc3003789bbaccab64beba9974002b8103759dcefcb940289defdb304dd944332a9ab943326b998888764331000000000"
+  },
+  "scelta": {
+    "text": "Da cosa partiamo? Scegli quello che vuoi realizzare.",
+    "envelope": "00023dc205afe65fc306eb320039dbccbbaa89953135674deccbcb3014fcacb325d9557cefeceea6bbba98a9542346baa987444331000000000"
+  },
+  "lavori": {
+    "text": "Guarda qui! Tocca una schermata, e prova il progetto dal vivo.",
+    "envelope": "00014afffb856ec3023becb7005e8035dcbbba65604aa59abbccca40257525a90039bee85edec82038bd97488ceb40048b67b998534988973156432000000000"
+  },
+  "servizi": {
+    "text": "Ti mostro un esempio? Scegli un servizio e apri la scheda.",
+    "envelope": "00013ddeffee73026bddddbb749edcbec8013777641124665eeba9acbcc8442cc46449ce7002342acaaabbdfe4056a98ab5324104aa988426633100000000"
+  },
+  "approccio": {
+    "text": "Partiamo dalla tua idea. Provi il progetto e, quando sei pronto, andiamo online!",
+    "envelope": "00009e941049fdeefec87ecaa9ba2042ccbcb845cb9886553100000000077ffa4aedb920297ec75387bedb40002799873025abb86955639991027acbcec2239989abb649ccdbaaabbaa989aaa987766431000000000"
+  },
+  "prezzi": {
+    "text": "Scegli un servizio. Ti mostro subito il prezzo e i tre pagamenti.",
+    "envelope": "0002564edebbabddefa443ed5745bcd7002333787642000002abceee930267c84342cd9aca03bbb95007acefd80013429abbaaaa71176de309f948dcaaaa99a9850214322000000000"
+  },
+  "faq": {
+    "text": "Hai un dubbio? Tocca una domanda per leggere la risposta.",
+    "envelope": "00008cceffffd4befd87568b9962017e9004cdddcd94bcabdeddeaac6039a43799bdeb74788da69989b9498554003aa854530046432100000000"
+  },
+  "preventivo": {
+    "text": "Ci siamo! Raccontami la tua idea. Anche in due righe.",
+    "envelope": "0000674db6554aeedddecaa6d70044eedf628cacb98ab50229cb9a748dba988763006cdff632ddded85bbefcb847a98532553220000000000"
+  }
+}

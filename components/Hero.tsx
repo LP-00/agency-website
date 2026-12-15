@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+
 import { asset } from "@/lib/assets";
 import { intents } from "@/data/intents";
 import { services } from "@/data/services";
@@ -8,12 +8,12 @@ import { useAgency } from "./AgencyProvider";
 import { IntentSelector } from "./IntentSelector";
 import { QuoteButton } from "./QuoteButton";
 import { Header } from "./Header";
-import { Pip, Spark } from "./Pip";
+import { Spark } from "./Pip";
 import { Icon } from "./Icon";
 
 export function Hero() {
   const { intent, selectIntent } = useAgency();
-  const [leap, setLeap] = useState(0);
+
   const copy = intents.find((x) => x.id === intent);
   const chosen = services.find((x) => x.intent === intent);
   const lines = copy?.headline ?? ["Un passo", "nel", "futuro."];
@@ -62,12 +62,7 @@ export function Hero() {
                 </span>
               </h1>
             </div>
-            <button
-              type="button"
-              className="jumper"
-              aria-label="Fai saltare Pip"
-              onClick={() => setLeap((n) => n + 1)}
-            >
+            <div className="jumper" aria-hidden="true">
               <svg
                 className="orbit"
                 viewBox="0 0 540 510"
@@ -94,11 +89,7 @@ export function Hero() {
                   strokeLinecap="round"
                 />
               </svg>
-              <span key={leap} className={leap ? "boing" : ""}>
-                <Pip />
-              </span>
-              <span className="pip-tag">Ciao, sono Pip!</span>
-            </button>
+            </div>
             <div className="pitch">
               <p>
                 {copy?.description ?? (

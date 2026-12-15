@@ -1,31 +1,11 @@
 "use client";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { asset } from "@/lib/assets";
-import { Wayfinder, type Stop } from "./Wayfinder";
+
+import { useEffect, useState } from "react";
+
+import { Kit } from "./Kit";
+import { destinations, Wayfinder, type Stop } from "./Wayfinder";
 import { Icon } from "./Icon";
 import { PipCompanion } from "./PipCompanion";
-import { pipMotion } from "./pipMotion";
-
-export function Pip({
-  pose = "pip",
-  sizes = "(min-width:800px) 48vw, 75vw",
-}: {
-  pose?: "pip" | "work" | "launch" | "face";
-  sizes?: string;
-}) {
-  return (
-    <Image
-      alt=""
-      src={asset("/passo/" + pose + ".webp")}
-      width={1100}
-      height={1100}
-      sizes={sizes}
-      loading={pose === "pip" ? "eager" : "lazy"}
-      fetchPriority={pose === "pip" ? "high" : "auto"}
-    />
-  );
-}
 export function Spark() {
   return (
     <svg viewBox="0 0 52 52" fill="currentColor" aria-hidden="true">
@@ -129,153 +109,64 @@ const stops: {
     ],
   },
 ];
+
 export function Guide() {
-  const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
-  const dock = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const current = stops[step];
   useEffect(() => {
     const sections = stops.map(({ id }) => document.getElementById(id));
-    const buddy = dock.current;
-    if (!buddy) return;
-    const obstacles = document.querySelectorAll<HTMLElement>(
-      [
-        ".ticket",
-        ".price-list",
-        ".money-intro",
-        ".start-form",
-        ".rail-controls",
-        ".runway",
-        "#scelta",
-        ".picker",
-        ".service-from",
-        ".service-poster-copy",
-        ".faq-list",
-        ".footer-top",
-        ".footer-bottom",
-        ".project-copy",
-        ".process li",
-        ".final-copy",
-        ".desk",
-        ".section-heading:not(.faq .section-heading) h2",
-      ].join(","),
-    );
-    let frame = 0;
-    const motion = pipMotion(buddy);
-    // Rebuild the map only when layout changes. The vertical scroll path
-    // needs just a lookup in document coordinates and a single transform.
-    let dirty = true;
-    let sectionTops: number[] = [];
-    let blockers: { top: number; bottom: number }[] = [];
-    let height = 0;
-    let inset = 0;
-    let current = -1;
-    const update = () => {
+    let frame = 0,
+      prev = -1;
+    function update() {
       frame = 0;
-      const y = window.scrollY;
-      if (dirty) {
-        dirty = false;
-        sectionTops = sections.map((el) =>
-          el ? el.getBoundingClientRect().top + y : Infinity,
-        );
-        const box = buddy.getBoundingClientRect();
-        height = box.height;
-        inset = parseFloat(getComputedStyle(buddy).bottom);
-        blockers = Array.from(obstacles, (el) => el.getBoundingClientRect())
-          .filter(
-            (r) =>
-              r.width &&
-              r.height &&
-              r.right > box.left - 10 &&
-              r.left < box.right,
-          )
-          .map((r) => ({ top: r.top + y, bottom: r.bottom + y }))
-          .sort((a, b) => b.bottom - a.bottom);
-      }
-      const active = sectionTops.reduce(
-        (idx, top, i) => (top <= y + innerHeight * 0.45 ? i : idx),
+      const active = sections.reduce(
+        (idx, el, i) =>
+          el && el.getBoundingClientRect().top <= innerHeight * 0.42 ? i : idx,
         0,
       );
-      if (active !== current) {
-        current = active;
+      if (prev !== active) {
         setStep(active);
+        prev = active;
       }
-      if (!active || !height || buddy.getAttribute("aria-expanded") === "true")
-        return;
-      // Find a clear landing spot in the right margin, starting at the bottom.
-      // Measure from the unshifted baseline to avoid a feedback loop.
-      const bottom = y + innerHeight - inset;
-      let floor = bottom;
-      for (const rect of blockers) {
-        if (rect.bottom < floor - height - 6) break;
-        if (rect.top < floor + 4) floor = rect.top - 6;
-      }
-      motion.land(floor - bottom, floor - y >= height + 12);
-    };
+    }
     function queue() {
       if (!frame) frame = requestAnimationFrame(update);
     }
-    function measure() {
-      dirty = true;
-      queue();
-    }
-    const observer = new ResizeObserver(measure);
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    preference.addEventListener("change", measure);
-    observer.observe(document.body);
-    observer.observe(buddy);
-    obstacles.forEach((el) => observer.observe(el));
     queue();
     window.addEventListener("scroll", queue, { passive: true });
-    const services = document.querySelector(".service-collection .rail-track");
-    services?.addEventListener("scroll", measure, { passive: true });
-    document.addEventListener("transitionend", onReveal);
-    function onReveal(event: TransitionEvent) {
-      if (
-        event.propertyName === "transform" &&
-        event.target instanceof Element &&
-        event.target.matches(".is-revealed")
-      )
-        measure();
-    }
-    window.addEventListener("resize", measure);
+    const resize = new ResizeObserver(queue);
+    resize.observe(document.body);
     return () => {
-      observer.disconnect();
-      preference.removeEventListener("change", measure);
-      motion.stop();
-      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", queue);
-      document.removeEventListener("transitionend", onReveal);
-      services?.removeEventListener("scroll", measure);
-      window.removeEventListener("resize", measure);
+      cancelAnimationFrame(frame);
+      resize.disconnect();
     };
   }, []);
   return (
     <>
-      <button
-        className="pip-dock"
-        ref={dock}
-        aria-label="Apri la guida di Pip"
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        hidden={!step && !open}
-        onClick={() => setOpen(true)}
-      >
-        <PipCompanion section={stops[step].id} />
-      </button>
+      <PipCompanion
+        section={current.id}
+        open={open}
+        guide={() => setOpen(true)}
+      />
       {open && (
         <Wayfinder
           guide
           close={() => setOpen(false)}
-          heading={stops[step].heading}
-          links={stops[step].links}
+          heading={current.heading}
+          links={current.links}
           footer={
             <a href="#inizio" className="way-up" onClick={() => setOpen(false)}>
               Torna in cima <Icon name="arrow" />
             </a>
           }
         >
-          <Pip pose="work" sizes="128px" />
-          <p>{stops[step].tip}</p>
+          <Kit
+            name={destinations[current.id][1]}
+            small={current.id !== "lavori"}
+          />
+          <p>{current.tip}</p>
         </Wayfinder>
       )}
     </>

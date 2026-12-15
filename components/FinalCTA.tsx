@@ -1,4 +1,4 @@
-import { Pip } from "./Pip";
+import { Kit } from "./Kit";
 import { VERSION } from "@/lib/version";
 import { QuoteButton } from "./QuoteButton";
 import { Brand } from "./Brand";
@@ -20,7 +20,7 @@ export function FinalCTA() {
               <br />
               decollo?
             </h2>
-            <Pip pose="launch" sizes="(min-width:900px) 32vw, 46vw" />
+            <Kit name="software" />
             <p>
               <strong>Raccontaci cosa vuoi ottenere</strong>. Bastano due righe.
             </p>

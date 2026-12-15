@@ -4,7 +4,7 @@ import { Brand } from "./Brand";
 import { Icon } from "./Icon";
 import { QuoteButton } from "./QuoteButton";
 import { Wayfinder, mainStops, destinations } from "./Wayfinder";
-import { Pip } from "./Pip";
+import { Kit } from "./Kit";
 import { useAgency } from "./AgencyProvider";
 export function Header() {
   const [menu, setMenu] = useState(false);
@@ -56,7 +56,7 @@ export function Header() {
             </button>
           }
         >
-          <Pip pose="launch" sizes="160px" />
+          <Kit name="website" />
         </Wayfinder>
       )}
     </>
