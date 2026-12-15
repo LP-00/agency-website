@@ -18,7 +18,7 @@ export function Services() {
     >
       <div className="container">
         <SectionHeading
-          eyebrow="Cosa possiamo realizzare"
+          eyebrow="Servizi"
           id="services-heading"
         >
           <WordReveal text="Possiamo realizzare" />
@@ -87,7 +87,7 @@ export function Services() {
           ))}
         </HorizontalRail>
         <a href="#prezzi" className="text-link service-link">
-          Vedi tutti i servizi <Icon name="arrow" />
+          Confronta i prezzi <Icon name="arrow" />
         </a>
       </div>
     </section>

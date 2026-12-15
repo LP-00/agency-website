@@ -54,6 +54,11 @@ export function SelectedWork() {
                   ))}
                 </ul>
               </div>
+              <div className="project-spread">
+              <a className="cover" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visita ${project.name} (nuova scheda)`}>
+                <Image src={asset(`/passo/cover-${project.number}.webp`)} alt="" fill sizes="(min-width: 900px) 42vw, 100vw" />
+                <Icon name="external" />
+              </a>
               <HorizontalRail
                 label={`Galleria ${project.name}`}
                 className="project-gallery"
@@ -77,6 +82,7 @@ export function SelectedWork() {
                   </a>
                 ))}
               </HorizontalRail>
+              </div>
             </article>
           ))}
         </div>

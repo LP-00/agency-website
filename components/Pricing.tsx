@@ -1,7 +1,6 @@
 import { services } from "@/data/services";
 import { SectionHeading } from "./SectionHeading";
 import { QuoteButton } from "./QuoteButton";
-import { ServiceArt } from "./ServiceArt";
 import { WordReveal } from "./WordReveal";
 import { HorizontalRail } from "./HorizontalRail";
 export function Pricing() {
@@ -34,15 +33,9 @@ export function Pricing() {
                     <span className="eyebrow">
                       PASSO / {String(i + 1).padStart(2, "0")}
                     </span>
-                    <ServiceArt name={s.image} />
                     <h3>{s.shortTitle}</h3>
                     <p>{s.note}</p>
                   </div>
-                  <ul className="package-features">
-                    {s.examples.map((e) => (
-                      <li key={e}>{e}</li>
-                    ))}
-                  </ul>
                   <div className="package-price">
                     <span>A partire da</span>
                     <p>
@@ -51,6 +44,11 @@ export function Pricing() {
                     </p>
                     <small>{s.timing}</small>
                   </div>
+                  <ul className="package-features">
+                    {s.examples.map((e) => (
+                      <li key={e}>{e}</li>
+                    ))}
+                  </ul>
                 </div>
                 <QuoteButton
                   className="button-light package-cta"

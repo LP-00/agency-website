@@ -18,9 +18,11 @@ export function Header() {
           <a href="#lavori">Lavori</a>
           <a href="#servizi">Servizi</a>
           <a href="#approccio">Approccio</a>
+          <a href="#prezzi">Prezzi</a>
+          <a href="#faq">FAQ</a>
         </nav>
         <div className="header-actions">
-          <QuoteButton className="button-outline header-quote">
+          <QuoteButton className="button-outline header-quote" arrow>
             Preventivo
           </QuoteButton>
           <button
@@ -56,6 +58,9 @@ export function Header() {
             </a>
             <a href="#faq" onClick={() => setMenu(false)}>
               FAQ <Icon name="arrow" />
+            </a>
+            <a href="#prezzi" onClick={() => setMenu(false)}>
+              Prezzi <Icon name="arrow" />
             </a>
             <button
               onClick={() => {

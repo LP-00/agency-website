@@ -42,6 +42,13 @@ export function WhyUs() {
             <br />
             <strong className="editorial-underline">più giusto.</strong>
           </SectionHeading>
+          <svg className="blueprint" viewBox="0 0 450 175" fill="none" aria-hidden="true">
+            {Array.from({ length: 28 }, (_, i) => (
+              <path key={i} d="M1 168h52v-38h52V92h52V54h52V16h52"
+                transform={`translate(${i * 6} ${-i * .5})`} stroke="currentColor"
+                strokeOpacity={1 - i / 30} pathLength="1" />
+            ))}
+          </svg>
         </div>
         <div>
           <ul className="benefits">

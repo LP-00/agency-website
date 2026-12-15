@@ -157,6 +157,8 @@ test("accessibility: page and every funnel step", async ({ page }) => {
           .filter(
             (animation) =>
               animation.playState === "running" &&
+              // Scroll-driven covers have no time-based end while the page is still.
+              animation.timeline === document.timeline &&
               animation.effect?.getComputedTiming().iterations !== Infinity,
           )
           .map((animation) => animation.finished.catch(() => {})),

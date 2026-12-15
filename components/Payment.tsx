@@ -31,7 +31,7 @@ export function Payment() {
                 <CountUp value={Number(value)} />
               </strong>
               <h3>{label}</h3>
-              <span className="payment-rule" aria-hidden="true" />
+              <span className="payment-rule" aria-hidden="true"><span style={{width: value + "%"}} /></span>
             </li>
           ))}
         </ol>

@@ -1,50 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("hero artwork remains unmasked at every viewport", async ({ page }) => {
-  test.setTimeout(90000);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const width of [375, 390, 430, 700, 768, 1280, 1440]) {
-    await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
-    for (const intent of width === 390
-      ? ["site", "ecommerce", "booking", "ai-app", "iot", "other"]
-      : ["ai-app"]) {
-      await page.goto(`./?intent=${intent}`);
-      await expect(page.locator(".hero")).toHaveAttribute("data-intent", intent);
-      const art = page.locator(".hero-art > .service-art");
-      await expect(art).toHaveCSS("mask-image", "none");
-      await expect(art).toHaveCSS("-webkit-mask-image", "none");
-      await expect(art).not.toHaveAttribute("data-overlap-mask-words", /./);
-    }
-  }
-});
-
-test("hero subjects share a consistent visible top across intents", async ({ page }) => {
-  test.setTimeout(90000);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  const alphaTop = { site: 100, ecommerce: 57, booking: 91, "ai-app": 24, iot: 81, other: 35 } as const;
-  for (const [width, height] of [[390, 844], [700, 960], [768, 1024], [1440, 900]]) {
-    await page.setViewportSize({ width, height });
-    const visibleTops: Record<string, number> = {};
-    for (const intent of Object.keys(alphaTop) as Array<keyof typeof alphaTop>) {
-      await page.goto(`./?intent=${intent}`);
-      await expect(page.locator(".hero")).toHaveAttribute("data-intent", intent);
-      const image = page.locator(".hero-art img");
-      await expect(image).toBeVisible();
-      const rect = await image.evaluate(async (element: HTMLImageElement) => {
-        await element.decode();
-        const { y, height } = element.getBoundingClientRect();
-        return { y, height };
-      });
-      visibleTops[intent] = rect.y + rect.height * alphaTop[intent] / 640;
-    }
-    const reference = [visibleTops.site, visibleTops.ecommerce, visibleTops.booking];
-    const min = Math.min(...reference) - 5;
-    const max = Math.max(...reference) + 6;
-    for (const intent of ["ai-app", "iot", "other"]) {
-      expect(visibleTops[intent], `${width}px ${intent}`).toBeGreaterThanOrEqual(min);
-      expect(visibleTops[intent], `${width}px ${intent}`).toBeLessThanOrEqual(max);
-    }
-  }
+test("the studio introduction leads to projects and adapts to a service choice", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("h1")).toContainText("Ogni progetto, un passo avanti.");
+  const art = page.locator(".hero-art img");
+  await art.evaluate((img: HTMLImageElement) => img.decode());
+  await expect(art).toHaveCSS("mask-image", "none");
+  await page.locator('.hero input[value="booking"]').check();
+  await expect(page.locator("h1")).toContainText("Meno passaggi.");
+  await page.locator(".scene-actions a").click();
+  await expect(page).toHaveURL(/#lavori$/);
 });
 
 test("conversation phone stays beside the introduction without covering its CTA", async ({ page }) => {
@@ -84,7 +49,7 @@ test("conversation phone stays beside the introduction without covering its CTA"
   }
 });
 
-test("intermediate hero keeps every intent image beside the copy and omits decorative labels", async ({ page }) => {
+test("intermediate hero keeps the artwork behind the copy and omits decorative labels", async ({ page }) => {
   test.setTimeout(90000);
   for (const width of [600, 640, 700, 767]) {
     await page.setViewportSize({ width, height: 1024 });
@@ -105,7 +70,7 @@ test("intermediate hero keeps every intent image beside the copy and omits decor
           documentWidth: document.documentElement.scrollWidth,
         };
       });
-      expect(layout.artLeft, `${width}px ${intent}`).toBeGreaterThan(layout.titleLeft + 220);
+      expect(layout.artLeft, `${width}px ${intent}`).toBeLessThan(layout.titleLeft);
       expect(layout.artCenter, `${width}px ${intent}`).toBeGreaterThan(layout.titleTop);
       expect(layout.artCenter, `${width}px ${intent}`).toBeLessThan(layout.descriptionBottom);
       expect(layout.documentWidth, `${width}px ${intent}`).toBe(width);
@@ -138,36 +103,28 @@ test("mobile hero fits the first viewport for every service intent", async ({
       await expect(page.locator(".hero")).toHaveAttribute("data-intent", intent);
       const layout = await page.evaluate(() => {
         const hero = document.querySelector(".hero")!.getBoundingClientRect();
-        const title = document.querySelector(".hero-copy h1")!.getBoundingClientRect();
-        const visual = document.querySelector(".hero-art")!.getBoundingClientRect();
+        const choices = document.querySelector(".intent-options")!.getBoundingClientRect();
         return {
           heroBottom: hero.bottom,
-          titleTop: title.top,
-          titleBottom: title.bottom,
-          visualCenter: visual.top + visual.height / 2,
+          choicesBottom: choices.bottom,
           documentWidth: document.documentElement.scrollWidth,
         };
       });
       expect(layout.heroBottom, `${width}px ${intent}`).toBeLessThanOrEqual(height);
       expect(layout.documentWidth, `${width}px ${intent}`).toBe(width);
-      expect(layout.visualCenter, `${width}px ${intent}`).toBeGreaterThan(
-        layout.titleTop,
-      );
-      expect(layout.visualCenter, `${width}px ${intent}`).toBeLessThan(
-        layout.titleBottom,
-      );
+      expect(layout.choicesBottom).toBeLessThanOrEqual(height);
     }
   }
 });
 
-test("service visuals stay descriptive and the large PASSO mark follows the call card", async ({
+test("service visuals stay descriptive and the footer links back to the hero", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./?intent=ai-app");
   await expect(page.locator('.hero[data-intent="ai-app"] .hero-art img')).toHaveAttribute(
     "src",
-    /ai-app-v6\.webp$/,
+    /ascent-\d+\.webp$/,
   );
   await expect(page.locator(".hero-art-caption, .hero-mobile-caption, .hero-art-orbit")).toHaveCount(0);
   const selector = await page.locator(".intent-hero .intent-option").first().evaluate((el) => {
@@ -190,14 +147,7 @@ test("service visuals stay descriptive and the large PASSO mark follows the call
       new RegExp(`${image}\\.webp$`),
     );
   }
-  for (const width of [375, 1440]) {
-    await page.setViewportSize({ width, height: width === 375 ? 812 : 900 });
-    const positions = await page.evaluate(() => ({
-      cardBottom: document.querySelector(".call-window")!.getBoundingClientRect().bottom,
-      markTop: document.querySelector(".call-backdrop")!.getBoundingClientRect().top,
-    }));
-    expect(positions.markTop).toBeGreaterThan(positions.cardBottom);
-  }
+  await expect(page.locator(".footer-brand")).toHaveAttribute("href", "#inizio");
 });
 
 test("project starter validates and carries service and brief into the contact step", async ({

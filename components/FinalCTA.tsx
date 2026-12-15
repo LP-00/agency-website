@@ -1,6 +1,6 @@
 import { VERSION } from "@/lib/version";
 import { QuoteButton } from "./QuoteButton";
-import { Brand, Monogram } from "./Brand";
+import { Brand } from "./Brand";
 import { StartProject } from "./StartProject";
 import { WordReveal } from "./WordReveal";
 export function FinalCTA() {
@@ -10,28 +10,6 @@ export function FinalCTA() {
       id="preventivo"
       aria-labelledby="final-heading"
     >
-      <div className="call-window-stage">
-        <span className="call-backdrop" aria-hidden="true">
-          <Brand />
-        </span>
-        <div className="call-window">
-          <div className="call-avatar" aria-hidden="true">
-            <Monogram />
-            <span>PASSO.</span>
-          </div>
-          <div className="call-window-copy">
-            <p className="eyebrow">Facciamo il primo passo</p>
-            <h2>
-              Le idee prendono forma.
-              <br />
-              <em>Insieme.</em>
-            </h2>
-            <QuoteButton className="button-light" arrow>
-              Parliamone
-            </QuoteButton>
-          </div>
-        </div>
-      </div>
       <div className="container">
         <div className="start-project">
           <div className="final-copy">
