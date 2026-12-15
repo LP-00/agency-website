@@ -1,0 +1,283 @@
+/* Pip's stage stays still under the finger while the puppet moves. */
+.pip-dock {
+  position: fixed;
+  z-index: 8;
+  width: clamp(72px, 18vw, 94px);
+  aspect-ratio: 1;
+  right: max(clamp(14px, 2.4vw, 32px), env(safe-area-inset-right));
+  bottom: calc(clamp(12px, 1.6vw, 24px) + env(safe-area-inset-bottom));
+  will-change: transform;
+  padding: 0;
+  touch-action: manipulation;
+  border-radius: 14px;
+}
+.pip-dock[data-blocked],
+body:has(.start-form:focus-within) .pip-dock {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.pip-dock[data-travel] {
+  pointer-events: none;
+}
+.pip-dock[data-travel]:not([data-blocked]) {
+  opacity: 0.48;
+}
+body:has(dialog[open]) .pip-dock {
+  opacity: 0;
+  pointer-events: none;
+}
+.pip-dock:focus-visible {
+  outline: 3px solid var(--action);
+  box-shadow: 0 0 0 4px white;
+  outline-offset: 1px;
+}
+.buddy,
+.buddy span,
+.buddy svg {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+.buddy,
+.buddy-body,
+.buddy-visor {
+  inset: 0;
+}
+.buddy {
+  isolation: isolate;
+  filter: drop-shadow(0 1px 1px #17112670) drop-shadow(0 3px 4px #18122625);
+}
+.buddy::before {
+  content: "";
+  position: absolute;
+  inset: 90% 15% 1%;
+  border-radius: 100%;
+  background: #281a4e52;
+  filter: blur(2px);
+}
+.buddy-body {
+  transform-origin: 50% 88%;
+}
+.buddy-head {
+  width: 73%;
+  left: 15%;
+  top: 10%;
+  transform-origin: 50% 85%;
+}
+.buddy-head img,
+.buddy svg:not(.buddy-paint) {
+  width: 100%;
+  height: auto;
+}
+.buddy-gaze {
+  transform-origin: 240px 228px;
+  translate: -9px -2px;
+}
+.buddy-arm {
+  width: 26%;
+  left: 11%;
+  top: 20%;
+  aspect-ratio: 42 / 60;
+  transform-origin: 52% 94%;
+  rotate: -125deg;
+}
+.buddy-arm.near {
+  z-index: 1;
+}
+.buddy-arm svg {
+  overflow: visible;
+}
+.buddy-wrist {
+  transform-origin: 21px 34px;
+}
+.buddy-arm.far {
+  left: 62%;
+  rotate: 132deg;
+}
+.buddy-boot {
+  top: 68%;
+  left: 14%;
+  width: 35%;
+  aspect-ratio: 42 / 32;
+  transform-origin: 65% 10%;
+  rotate: 3deg;
+}
+.buddy-boot.far {
+  left: 51%;
+  rotate: -3deg;
+  scale: -1 1;
+}
+.buddy[data-pose="stride"] .buddy-boot.near {
+  rotate: 14deg;
+}
+.buddy[data-pose="stride"] .buddy-boot.far {
+  rotate: -6deg;
+}
+.buddy[data-pose="stride"] .buddy-head {
+  rotate: 7deg;
+}
+.buddy[data-pose="point"] .buddy-arm.near {
+  rotate: -63deg;
+}
+.buddy[data-pose="point"] .buddy-head {
+  rotate: -8deg;
+}
+.buddy[data-pose="point"] .buddy-gaze {
+  translate: -22px 4px;
+}
+.buddy[data-pose="think"] .buddy-head {
+  rotate: -12deg;
+}
+.buddy[data-pose="think"] .buddy-gaze {
+  translate: -18px -7px;
+}
+.buddy[data-pose="think"] .buddy-arm.near {
+  rotate: -96deg;
+}
+.buddy[data-pose="think"] .near .buddy-wrist {
+  rotate: 38deg;
+}
+.buddy[data-pose="hello"] .buddy-arm.near,
+.pip-dock:is(:hover, :focus-visible) .buddy-arm.near {
+  rotate: -43deg;
+}
+.buddy[data-pose="hello"] .near .buddy-wrist,
+.pip-dock:is(:hover, :focus-visible) .near .buddy-wrist {
+  rotate: 28deg;
+}
+.buddy .buddy-hint {
+  font: 760 clamp(12px, 1.4vw, 14px)/1 var(--type);
+  color: var(--ink);
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 3px 7px;
+  bottom: -5px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -4deg;
+  opacity: 0;
+}
+.pip-dock:is(:hover, :focus-visible) .buddy-hint {
+  opacity: 1;
+}
+.pip-dock:active .buddy {
+  scale: 0.93;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pip-dock {
+    transition:
+      opacity 0.16s ease,
+      visibility 0.16s;
+  }
+  .buddy {
+    animation: buddy-arrive 0.56s ease-out;
+    transition: scale 0.14s;
+  }
+  .buddy .buddy-head,
+  .buddy-boot,
+  .buddy-wrist,
+  .buddy-arm {
+    transition: rotate 0.52s cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  .buddy-head {
+    animation: buddy-nod 3.8s 0.14s ease-in-out;
+  }
+  .buddy-gaze {
+    transition: translate 0.25s;
+    animation: buddy-blink 4.2s ease-in-out;
+  }
+  .pip-dock[data-greet] .buddy .buddy-arm.near {
+    rotate: -42deg;
+  }
+  .pip-dock[data-greet] .buddy .near .buddy-wrist {
+    rotate: 22deg;
+  }
+  .pip-dock[data-greet] .near .buddy-wrist {
+    animation: buddy-wave 1.35s 0.35s ease-in-out;
+  }
+  .buddy-hint {
+    animation: buddy-label 3.7s ease-out;
+    transition: opacity 0.16s;
+  }
+  .pip-dock[data-moving="up"] .buddy-gaze {
+    translate: -10px -12px;
+  }
+  .pip-dock[data-moving="down"] .buddy-gaze {
+    translate: -10px 12px;
+  }
+  .pip-dock[data-moving] .buddy-arm.far {
+    rotate: 65deg;
+  }
+}
+@keyframes buddy-arrive {
+  0% {
+    transform: translate(30%, 35%) rotate(18deg);
+    opacity: 0;
+  }
+  45% {
+    transform: translate(-4%, -12%) rotate(-7deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(3%) rotate(2deg);
+  }
+}
+@keyframes buddy-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  16%,
+  64% {
+    transform: rotate(24deg);
+  }
+  40%,
+  87% {
+    transform: rotate(-23deg);
+  }
+}
+@keyframes buddy-nod {
+  12%,
+  32% {
+    transform: translateY(-4%) rotate(6deg);
+  }
+  23%,
+  46% {
+    transform: translateY(1%) rotate(-5deg);
+  }
+  62% {
+    transform: translateY(-3%);
+  }
+  86% {
+    transform: translateY(2%);
+  }
+}
+@keyframes buddy-blink {
+  0%,
+  14%,
+  18%,
+  72%,
+  76%,
+  100% {
+    transform: scaleY(1);
+  }
+  16%,
+  74% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes buddy-label {
+  0%,
+  22%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  31%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

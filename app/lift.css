@@ -516,29 +516,6 @@ body {
   }
 }
 
-/* Reading companion */
-.pip-dock {
-  position: fixed;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  width: 54px;
-  height: 54px;
-  border-radius: 100%;
-  background: conic-gradient(var(--lime) var(--read), var(--ink) 0);
-  padding: 4px;
-  box-shadow: 0 3px 16px #21133638;
-  z-index: 8;
-}
-.pip-dock img {
-  width: 100%;
-  transition: transform 0.22s;
-}
-.pip-dock:hover img {
-  transform: rotate(12deg) translateY(-4px);
-}
-body:has(.start-form:focus-within) .pip-dock {
-  visibility: hidden;
-}
 .section-heading .eyebrow {
   justify-content: start;
   color: inherit;
@@ -795,12 +772,6 @@ body:has(.start-form:focus-within) .pip-dock {
     max-width: 260px;
     right: 5%;
   }
-  .pip-dock {
-    width: 65px;
-    height: 65px;
-    right: 24px;
-    bottom: 24px;
-  }
 }
 @media (min-width: 900px) {
   .passo-final .final-copy img {
@@ -819,9 +790,6 @@ body:has(.start-form:focus-within) .pip-dock {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pip-dock img {
-    animation: leap 0.5s ease-out;
-  }
   .desk img,
   .final-copy img {
     animation: hop 5s ease-in-out infinite;

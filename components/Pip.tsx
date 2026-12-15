@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/assets";
 import { Wayfinder, type Stop } from "./Wayfinder";
 import { Icon } from "./Icon";
+import { PipCompanion } from "./PipCompanion";
+import { pipMotion } from "./pipMotion";
 
 export function Pip({
   pose = "pip",
@@ -133,51 +135,120 @@ export function Guide() {
   const dock = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const sections = stops.map(({ id }) => document.getElementById(id));
-    const controls = document.querySelectorAll<HTMLElement>(
-      ".ticket,.start-actions button,.rail-controls,.runway,#scelta,.picker,.service-disclosure",
+    const buddy = dock.current;
+    if (!buddy) return;
+    const obstacles = document.querySelectorAll<HTMLElement>(
+      [
+        ".ticket",
+        ".price-list",
+        ".money-intro",
+        ".start-form",
+        ".rail-controls",
+        ".runway",
+        "#scelta",
+        ".picker",
+        ".service-from",
+        ".service-poster-copy",
+        ".faq-list",
+        ".footer-top",
+        ".footer-bottom",
+        ".project-copy",
+        ".process li",
+        ".final-copy",
+        ".desk",
+        ".section-heading:not(.faq .section-heading) h2",
+      ].join(","),
     );
     let frame = 0;
-    function update() {
+    const motion = pipMotion(buddy);
+    // Rebuild the map only when layout changes. The vertical scroll path
+    // needs just a lookup in document coordinates and a single transform.
+    let dirty = true;
+    let sectionTops: number[] = [];
+    let blockers: { top: number; bottom: number }[] = [];
+    let height = 0;
+    let inset = 0;
+    let current = -1;
+    const update = () => {
       frame = 0;
-      const active = sections.reduce(
-        (idx, el, i) =>
-          el && el.getBoundingClientRect().top <= innerHeight * 0.45 ? i : idx,
+      const y = window.scrollY;
+      if (dirty) {
+        dirty = false;
+        sectionTops = sections.map((el) =>
+          el ? el.getBoundingClientRect().top + y : Infinity,
+        );
+        const box = buddy.getBoundingClientRect();
+        height = box.height;
+        inset = parseFloat(getComputedStyle(buddy).bottom);
+        blockers = Array.from(obstacles, (el) => el.getBoundingClientRect())
+          .filter(
+            (r) =>
+              r.width &&
+              r.height &&
+              r.right > box.left - 10 &&
+              r.left < box.right,
+          )
+          .map((r) => ({ top: r.top + y, bottom: r.bottom + y }))
+          .sort((a, b) => b.bottom - a.bottom);
+      }
+      const active = sectionTops.reduce(
+        (idx, top, i) => (top <= y + innerHeight * 0.45 ? i : idx),
         0,
       );
-      setStep(active);
-      const overlap = Array.from(controls).some((control) => {
-        const box = control.getBoundingClientRect();
-        return (
-          box.right > innerWidth - 86 &&
-          box.bottom > innerHeight - 90 &&
-          box.top < innerHeight
-        );
-      });
-      if (dock.current)
-        dock.current.style.visibility = overlap && !open ? "hidden" : "";
-      dock.current?.style.setProperty(
-        "--read",
-        Math.min(
-          1,
-          scrollY /
-            Math.max(1, document.documentElement.scrollHeight - innerHeight),
-        ) *
-          360 +
-          "deg",
-      );
-    }
+      if (active !== current) {
+        current = active;
+        setStep(active);
+      }
+      if (!active || !height || buddy.getAttribute("aria-expanded") === "true")
+        return;
+      // Find a clear landing spot in the right margin, starting at the bottom.
+      // Measure from the unshifted baseline to avoid a feedback loop.
+      const bottom = y + innerHeight - inset;
+      let floor = bottom;
+      for (const rect of blockers) {
+        if (rect.bottom < floor - height - 6) break;
+        if (rect.top < floor + 4) floor = rect.top - 6;
+      }
+      motion.land(floor - bottom, floor - y >= height + 12);
+    };
     function queue() {
       if (!frame) frame = requestAnimationFrame(update);
     }
-    update();
+    function measure() {
+      dirty = true;
+      queue();
+    }
+    const observer = new ResizeObserver(measure);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    preference.addEventListener("change", measure);
+    observer.observe(document.body);
+    observer.observe(buddy);
+    obstacles.forEach((el) => observer.observe(el));
+    queue();
     window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    const services = document.querySelector(".service-collection .rail-track");
+    services?.addEventListener("scroll", measure, { passive: true });
+    document.addEventListener("transitionend", onReveal);
+    function onReveal(event: TransitionEvent) {
+      if (
+        event.propertyName === "transform" &&
+        event.target instanceof Element &&
+        event.target.matches(".is-revealed")
+      )
+        measure();
+    }
+    window.addEventListener("resize", measure);
     return () => {
+      observer.disconnect();
+      preference.removeEventListener("change", measure);
+      motion.stop();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
+      document.removeEventListener("transitionend", onReveal);
+      services?.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
     };
-  }, [open]);
+  }, []);
   return (
     <>
       <button
@@ -189,7 +260,7 @@ export function Guide() {
         hidden={!step && !open}
         onClick={() => setOpen(true)}
       >
-        <Pip key={step} pose="face" sizes="68px" />
+        <PipCompanion section={stops[step].id} />
       </button>
       {open && (
         <Wayfinder

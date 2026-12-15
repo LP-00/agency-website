@@ -65,6 +65,52 @@ test("Pip jumps, opens its section guide and navigates to the estimate", async (
   await expect(page).toHaveURL(/#prezzi$/);
   await expect(page.locator(".ticket")).toBeInViewport();
 });
+test("Pip waves, changes pose, clears FAQ controls and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const pip = page.getByRole("button", { name: "Apri la guida di Pip" });
+  const go = (id: string) =>
+    page
+      .locator(id)
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator(".pip-dock")).toBeHidden();
+  await go("#lavori");
+  await expect(pip).toBeVisible();
+  await expect(pip.locator(".buddy")).toHaveAttribute("data-pose", "stride");
+  await expect(pip.locator(".near .buddy-wrist")).toHaveCSS(
+    "animation-name",
+    "buddy-wave",
+  );
+  await expect(pip.locator(".buddy-gaze")).toHaveCSS(
+    "animation-name",
+    "buddy-blink",
+  );
+  await go("#servizi");
+  await expect(pip.locator(".buddy")).toHaveAttribute("data-pose", "point");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await go("#faq");
+  await expect(pip.locator(".buddy")).toHaveAttribute("data-pose", "think");
+  await expect(pip.locator(".near .buddy-wrist")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect
+    .poll(async () => {
+      const box = await pip.boundingBox();
+      const faq = await page.locator(".faq-list").boundingBox();
+      return !!box && !!faq && box.y + box.height <= faq.y;
+    })
+    .toBe(true);
+  await pip.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toHaveAccessibleName("Ancora dubbi?");
+  await page.keyboard.press("Escape");
+  await expect(pip).toBeFocused();
+  await go("#preventivo");
+  await page.locator("#start-description").focus();
+  await expect(page.locator(".pip-dock")).toBeHidden();
+});
 test("Pip and the first action fit phones and tablets for every intent", async ({
   page,
 }) => {

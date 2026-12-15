@@ -1,7 +1,9 @@
 # PASSO — Digital studio
 
 Landing editoriale mobile-first in italiano, con identità PASSO, immagini originali e composizioni responsive.
-**Versione 4.2.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
+**Versione 4.3.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
+
+Nella 4.3 Pip accompagna la lettura dopo la hero. Toccalo per aprire la guida della sezione. Il movimento di guanti, scarpe e sguardo è gestito in `components/PipCompanion.tsx` e `app/companion.css`. Le animazioni si disattivano con la preferenza di sistema per il movimento ridotto.
 
 ## Avvio
 
