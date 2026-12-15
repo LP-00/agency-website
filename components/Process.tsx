@@ -1,5 +1,5 @@
 import { SectionHeading } from "./SectionHeading";
-import { Kit } from "./Kit";
+import { Pip } from "./Pip";
 import { MethodArt } from "./MethodArt";
 const steps = [
   [
@@ -32,7 +32,7 @@ export function Process() {
             al lancio.
           </SectionHeading>
           <div className="desk">
-            <Kit name="other" />
+            <Pip pose="work" sizes="(min-width:800px) 28vw, 46vw" />
           </div>
         </div>
         <ol>

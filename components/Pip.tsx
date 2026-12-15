@@ -1,11 +1,29 @@
 "use client";
-
-import { useEffect, useState } from "react";
-
-import { Kit } from "./Kit";
-import { destinations, Wayfinder, type Stop } from "./Wayfinder";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/assets";
+import { Wayfinder, type Stop } from "./Wayfinder";
 import { Icon } from "./Icon";
-import { PipCompanion } from "./PipCompanion";
+
+export function Pip({
+  pose = "pip",
+  sizes = "(min-width:800px) 48vw, 75vw",
+}: {
+  pose?: "pip" | "work" | "launch" | "face";
+  sizes?: string;
+}) {
+  return (
+    <Image
+      alt=""
+      src={asset("/passo/" + pose + ".webp")}
+      width={1100}
+      height={1100}
+      sizes={sizes}
+      loading={pose === "pip" ? "eager" : "lazy"}
+      fetchPriority={pose === "pip" ? "high" : "auto"}
+    />
+  );
+}
 export function Spark() {
   return (
     <svg viewBox="0 0 52 52" fill="currentColor" aria-hidden="true">
@@ -109,64 +127,84 @@ const stops: {
     ],
   },
 ];
-
 export function Guide() {
-  const [step, setStep] = useState(0);
   const [open, setOpen] = useState(false);
-  const current = stops[step];
+  const [step, setStep] = useState(0);
+  const dock = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const sections = stops.map(({ id }) => document.getElementById(id));
-    let frame = 0,
-      prev = -1;
+    const controls = document.querySelectorAll<HTMLElement>(
+      ".ticket,.start-actions button,.rail-controls,.runway,#scelta,.picker,.service-disclosure",
+    );
+    let frame = 0;
     function update() {
       frame = 0;
       const active = sections.reduce(
         (idx, el, i) =>
-          el && el.getBoundingClientRect().top <= innerHeight * 0.42 ? i : idx,
+          el && el.getBoundingClientRect().top <= innerHeight * 0.45 ? i : idx,
         0,
       );
-      if (prev !== active) {
-        setStep(active);
-        prev = active;
-      }
+      setStep(active);
+      const overlap = Array.from(controls).some((control) => {
+        const box = control.getBoundingClientRect();
+        return (
+          box.right > innerWidth - 86 &&
+          box.bottom > innerHeight - 90 &&
+          box.top < innerHeight
+        );
+      });
+      if (dock.current)
+        dock.current.style.visibility = overlap && !open ? "hidden" : "";
+      dock.current?.style.setProperty(
+        "--read",
+        Math.min(
+          1,
+          scrollY /
+            Math.max(1, document.documentElement.scrollHeight - innerHeight),
+        ) *
+          360 +
+          "deg",
+      );
     }
     function queue() {
       if (!frame) frame = requestAnimationFrame(update);
     }
-    queue();
+    update();
     window.addEventListener("scroll", queue, { passive: true });
-    const resize = new ResizeObserver(queue);
-    resize.observe(document.body);
+    window.addEventListener("resize", queue);
     return () => {
-      window.removeEventListener("scroll", queue);
       cancelAnimationFrame(frame);
-      resize.disconnect();
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
     };
-  }, []);
+  }, [open]);
   return (
     <>
-      <PipCompanion
-        section={current.id}
-        open={open}
-        guide={() => setOpen(true)}
-      />
+      <button
+        className="pip-dock"
+        ref={dock}
+        aria-label="Apri la guida di Pip"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        hidden={!step && !open}
+        onClick={() => setOpen(true)}
+      >
+        <Pip key={step} pose="face" sizes="68px" />
+      </button>
       {open && (
         <Wayfinder
           guide
           close={() => setOpen(false)}
-          heading={current.heading}
-          links={current.links}
+          heading={stops[step].heading}
+          links={stops[step].links}
           footer={
             <a href="#inizio" className="way-up" onClick={() => setOpen(false)}>
               Torna in cima <Icon name="arrow" />
             </a>
           }
         >
-          <Kit
-            name={destinations[current.id][1]}
-            small={current.id !== "lavori"}
-          />
-          <p>{current.tip}</p>
+          <Pip pose="work" sizes="128px" />
+          <p>{stops[step].tip}</p>
         </Wayfinder>
       )}
     </>

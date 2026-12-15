@@ -57,118 +57,13 @@ test("Pip jumps, opens its section guide and navigates to the estimate", async (
   await page.goto("./");
   await expect(page.locator("h1")).toHaveText("Un passo nel futuro.");
   await page.getByRole("button", { name: "Fai saltare Pip" }).click();
-  await expect(page.locator(".pip-stage")).toHaveAttribute(
-    "data-action",
-    "jump",
-  );
+  await expect(page.locator(".boing img")).toBeVisible();
   await page.locator(".runway a").click();
   await expect(page).toHaveURL(/#lavori$/);
-  await page.getByRole("button", { name: "Apri la guida di Pip" }).click();
+  await page.locator(".pip-dock").click();
   await page.getByRole("link", { name: "Confronta i prezzi" }).click();
   await expect(page).toHaveURL(/#prezzi$/);
   await expect(page.locator(".ticket")).toBeInViewport();
-});
-test("One Pip moves from the hero to the guide, with user-initiated synchronized audio", async ({
-  page,
-}) => {
-  const audio: string[] = [];
-  page.on("request", (r) => {
-    if (r.url().includes("/pip/") && r.url().endsWith(".mp3"))
-      audio.push(r.url());
-  });
-  await page.goto("./");
-  const pip = page.locator(".pip-dock");
-  const stage = page.locator(".pip-stage");
-  const canvas = pip.locator("canvas");
-  await expect(canvas).toHaveAttribute("data-ready", "true", {
-    timeout: 15000,
-  });
-  const initial = await canvas.elementHandle();
-  await expect(
-    page.locator('img[src*="/passo/work-"],img[src*="/passo/launch-"],.buddy'),
-  ).toHaveCount(0);
-  expect(audio).toEqual([]);
-  await page.getByRole("button", { name: "Parla", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Sono Pip");
-  await expect
-    .poll(() => audio.some((url) => url.endsWith("/inizio.mp3")))
-    .toBe(true);
-  await page.getByRole("button", { name: "Balla", exact: true }).click();
-  await expect(stage).toHaveAttribute("data-action", "dance");
-  await expect
-    .poll(() => audio.some((url) => url.endsWith("/groove.mp3")))
-    .toBe(true);
-  await page.getByRole("button", { name: "Disattiva audio" }).click();
-  await page.getByRole("button", { name: "Ferma la musica" }).click();
-  await expect(stage).toHaveAttribute("data-action", "idle");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const id of [
-    "lavori",
-    "servizi",
-    "approccio",
-    "prezzi",
-    "faq",
-    "preventivo",
-  ]) {
-    await page
-      .locator("#" + id)
-      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-    await expect(stage).toHaveAttribute("data-section", id);
-    await expect(stage).toHaveAttribute("data-docked", "");
-    await expect(pip).toBeInViewport({ ratio: 0.88 });
-    expect(await canvas.evaluate((el, node) => el === node, initial)).toBe(
-      true,
-    );
-    await expect(page.locator(".pip-pad")).toBeVisible();
-  }
-  await page.locator("#start-description").focus();
-  await expect(pip).toBeVisible();
-  await page
-    .locator("#faq")
-    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await expect(stage).toHaveAttribute("data-section", "faq");
-  await page.getByRole("button", { name: "Parla", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Hai un dubbio?");
-  await expect
-    .poll(() => audio.some((url) => url.endsWith("/faq.mp3")))
-    .toBe(true);
-  await pip.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toHaveAccessibleName("Ancora dubbi?");
-  await expect(stage).toHaveAttribute("data-action", "idle");
-  await page.keyboard.press("Escape");
-  await expect(pip).toBeFocused();
-});
-test("Pip stays clear of speech captions as the controls dock", async ({
-  page,
-}) => {
-  await page.goto("./");
-  await expect(page.locator(".pip-dock canvas")).toHaveAttribute(
-    "data-ready",
-    "true",
-    { timeout: 15000 },
-  );
-  await page.getByRole("button", { name: "Parla", exact: true }).click();
-  for (const top of [0, 210, 280, 320, 350, 380, 480]) {
-    const clear = await page.evaluate(async (y) => {
-      scrollTo({ top: y, behavior: "instant" });
-      await new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      );
-      const bounds = (selector: string) =>
-        document.querySelector(selector)!.getBoundingClientRect();
-      const caption = bounds(".pip-words"),
-        pip = bounds(".pip-dock"),
-        pad = bounds(".pip-pad");
-      return (
-        caption.height > 0 &&
-        caption.bottom <= innerHeight &&
-        (caption.top >= Math.max(pip.bottom - pip.height * 0.08, pad.bottom) ||
-          caption.bottom <= pip.top)
-      );
-    }, top);
-    expect(clear, "caption clear at " + top).toBe(true);
-  }
 });
 test("Pip and the first action fit phones and tablets for every intent", async ({
   page,
@@ -196,7 +91,9 @@ test("Pip and the first action fit phones and tablets for every intent", async (
       await page.locator('.lift input[value="' + id + '"]').check();
       await page.evaluate(() => scrollTo(0, 0));
       const [art, cta, headline] = await Promise.all(
-        [".jumper", ".runway", "h1"].map((s) => page.locator(s).boundingBox()),
+        [".jumper img", ".runway", "h1"].map((s) =>
+          page.locator(s).boundingBox(),
+        ),
       );
       expect(art!.width).toBeGreaterThan(200);
       expect(art!.x + art!.width).toBeLessThanOrEqual(width);
@@ -216,10 +113,9 @@ test("service visuals stay descriptive and the footer links back to the hero", a
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./?intent=ai-app");
-  await expect(page.locator(".pip-dock img")).toHaveAttribute(
-    "src",
-    /\/pip\/first-\d+\.webp$/,
-  );
+  await expect(
+    page.locator('.hero[data-intent="ai-app"] .jumper img'),
+  ).toHaveAttribute("src", /pip-\d+\.webp$/);
   await expect(
     page.locator(".hero-art-caption, .hero-mobile-caption, .hero-art-orbit"),
   ).toHaveCount(0);
@@ -254,34 +150,6 @@ test("service visuals stay descriptive and the footer links back to the hero", a
   );
 });
 
-test("Pip has a working poster and controls without WebGL 2", async ({
-  page,
-}) => {
-  await page.addInitScript(() => {
-    const get = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = new Proxy(get, {
-      apply(target, canvas, args) {
-        return args[0] === "webgl2"
-          ? null
-          : Reflect.apply(target, canvas, args);
-      },
-    });
-  });
-  await page.goto("./");
-  await expect(page.locator(".pip-stage")).toHaveAttribute(
-    "data-fallback",
-    "true",
-  );
-  const poster = page.locator(".pip-dock img");
-  await expect(poster).toBeVisible();
-  await expect
-    .poll(() => poster.evaluate((el: HTMLImageElement) => el.naturalWidth))
-    .toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Balla", exact: true }).click();
-  await expect(poster).toHaveCSS("animation-name", "hop");
-  await page.getByRole("button", { name: "Parla", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Sono Pip");
-});
 test("project starter validates and carries service and brief into the contact step", async ({
   page,
 }) => {

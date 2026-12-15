@@ -1,11 +1,7 @@
 # PASSO — Digital studio
 
 Landing editoriale mobile-first in italiano, con identità PASSO, immagini originali e composizioni responsive.
-**Versione 4.4.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
-
-Pip è un unico personaggio 3D che dalla hero si sposta nella barra di navigazione. Toccalo per farlo saltare nella hero o per aprire la guida nella barra. **Parla** riproduce un suggerimento per la sezione corrente con sottotitoli. **Balla** avvia una coreografia di otto secondi. Il volume si può disattivare anche durante la riproduzione.
-
-Il modello è costruito in `components/pipModel.ts` e animato in `components/pipMotion.ts`. Gli MP3 in `public/pip` sono generati offline (voce sintetica italiana con Kokoro ONNX, musica ed effetti sintetizzati) e caricati solo su richiesta. Il movimento della bocca segue i livelli della voce in `data/pipVoice.json` a 40 campioni al secondo. Senza WebGL 2 si usa il primo fotogramma con movimenti CSS semplificati. La preferenza di sistema per il movimento ridotto disattiva le animazioni.
+**Versione 4.4.1** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
 
 ## Avvio
 
@@ -97,4 +93,4 @@ npm run qa:screenshots
 
 Le acquisizioni complete coprono 375 × 812, 390 × 844, 430 × 932, 768 × 1024, 1280 × 800 e 1440 × 900. Ogni acquisizione registra overflow, dimensioni delle sezioni ed errori browser. I test verificano intent, storage, interazioni, form e audit axe WCAG A/AA.
 
-I test coprono anche le sei varianti della hero, la guida e l’audio di Pip, i sei prezzi e i relativi pagamenti, la navigazione da tastiera, la riduzione del movimento e il passaggio dal brief al preventivo. Anteprime in `qa/v440`.
+I test coprono anche le sei varianti della hero, la guida di Pip, i sei prezzi e i relativi pagamenti, la navigazione da tastiera, la riduzione del movimento e il passaggio dal brief al preventivo. Anteprime in `qa/v420`.
