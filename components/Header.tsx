@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Brand } from "./Brand";
 import { Icon } from "./Icon";
 import { QuoteButton } from "./QuoteButton";
-import { Dialog } from "./Dialog";
+import { Wayfinder, mainStops, destinations } from "./Wayfinder";
+import { Pip } from "./Pip";
 import { useAgency } from "./AgencyProvider";
 export function Header() {
   const [menu, setMenu] = useState(false);
@@ -15,11 +16,11 @@ export function Header() {
           <Brand />
         </a>
         <nav aria-label="Navigazione principale" className="desktop-nav">
-          <a href="#lavori">Lavori</a>
-          <a href="#servizi">Servizi</a>
-          <a href="#approccio">Approccio</a>
-          <a href="#prezzi">Prezzi</a>
-          <a href="#faq">FAQ</a>
+          {mainStops.map((id) => (
+            <a key={id} href={"#" + id}>
+              {destinations[id][0]}
+            </a>
+          ))}
         </nav>
         <div className="header-actions">
           <QuoteButton className="button-outline header-quote" arrow>
@@ -29,6 +30,7 @@ export function Header() {
             className="icon-button menu-button"
             type="button"
             aria-label="Apri menu"
+            aria-haspopup="dialog"
             disabled={!ready}
             aria-expanded={menu}
             onClick={() => setMenu(true)}
@@ -38,40 +40,24 @@ export function Header() {
         </div>
       </header>
       {menu && (
-        <Dialog
-          onClose={() => setMenu(false)}
-          labelId="menu-title"
-          className="menu-dialog"
-        >
-          <p id="menu-title" className="eyebrow">
-            PASSO — Menu
-          </p>
-          <nav aria-label="Menu">
-            <a href="#lavori" onClick={() => setMenu(false)}>
-              Lavori <Icon name="arrow" />
-            </a>
-            <a href="#servizi" onClick={() => setMenu(false)}>
-              Servizi <Icon name="arrow" />
-            </a>
-            <a href="#approccio" onClick={() => setMenu(false)}>
-              Approccio <Icon name="arrow" />
-            </a>
-            <a href="#faq" onClick={() => setMenu(false)}>
-              FAQ <Icon name="arrow" />
-            </a>
-            <a href="#prezzi" onClick={() => setMenu(false)}>
-              Prezzi <Icon name="arrow" />
-            </a>
+        <Wayfinder
+          heading="Menu"
+          close={() => setMenu(false)}
+          links={mainStops.map((id) => [id, destinations[id][0]] as const)}
+          footer={
             <button
+              className="way-action"
               onClick={() => {
                 setMenu(false);
                 openQuote();
               }}
             >
-              Preventivo <Icon name="arrow" />
+              Richiedi un preventivo <Icon name="external" />
             </button>
-          </nav>
-        </Dialog>
+          }
+        >
+          <Pip pose="launch" sizes="160px" />
+        </Wayfinder>
       )}
     </>
   );

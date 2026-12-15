@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/assets";
-import { Dialog } from "./Dialog";
+import { Wayfinder, type Stop } from "./Wayfinder";
 import { Icon } from "./Icon";
 
 export function Pip({
@@ -40,54 +40,99 @@ export function Spark() {
     </svg>
   );
 }
-const stops = [
-  [
-    "inizio",
-    "Torna in cima",
-    "Hai un obiettivo preciso? Scegli cosa realizzare e ti mostro da dove partire.",
-  ],
-  [
-    "scelta",
-    "Trova la soluzione",
-    "Scegli un servizio per scoprire cosa fa e quanto costa.",
-  ],
-  [
-    "lavori",
-    "Guarda i progetti",
-    "Tocca una schermata per provare il sito vero.",
-  ],
-  [
-    "servizi",
-    "Esplora i servizi",
-    "Apri gli esempi per capire se un servizio fa per te.",
-  ],
-  [
-    "approccio",
-    "Scopri il metodo",
-    "Prima del lancio hai sempre tempo per le revisioni concordate.",
-  ],
-  [
-    "prezzi",
-    "Calcola le tranche",
-    "Cambia servizio e guarda come si dividono i pagamenti.",
-  ],
-  [
-    "faq",
-    "Leggi le risposte",
-    "Hai ancora dubbi? Puoi raccontarceli anche nel modulo.",
-  ],
-  [
-    "preventivo",
-    "Inizia un progetto",
-    "Parti da ciò che vuoi cambiare nel tuo lavoro. Anche una frase basta.",
-  ],
+const stops: {
+  id: Stop;
+  heading: string;
+  tip: string;
+  links: [Stop, string][];
+}[] = [
+  {
+    id: "inizio",
+    heading: "Da dove parti?",
+    tip: "Scegli un obiettivo e ti mostro le possibilità.",
+    links: [
+      ["scelta", "Scegli un obiettivo"],
+      ["lavori", "Guarda i progetti"],
+      ["prezzi", "Confronta i prezzi"],
+    ],
+  },
+  {
+    id: "scelta",
+    heading: "Hai già un’idea?",
+    tip: "Puoi vedere cosa abbiamo costruito o partire da un esempio per la tua attività.",
+    links: [
+      ["servizi", "Esplora i servizi"],
+      ["lavori", "Guarda i progetti"],
+      ["prezzi", "Confronta i prezzi"],
+    ],
+  },
+  {
+    id: "lavori",
+    heading: "Ti piace un progetto?",
+    tip: "Tocca una schermata per provare il sito. Vuoi qualcosa di simile?",
+    links: [
+      ["servizi", "Trova il tuo servizio"],
+      ["prezzi", "Confronta i prezzi"],
+      ["preventivo", "Raccontaci la tua idea"],
+    ],
+  },
+  {
+    id: "servizi",
+    heading: "Quale fa per te?",
+    tip: "Apri gli esempi di ogni servizio. Tocca il prezzo per vedere quanto paghi in ogni fase.",
+    links: [
+      ["prezzi", "Confronta i prezzi"],
+      ["lavori", "Guarda i progetti"],
+      ["approccio", "Come lavoriamo"],
+    ],
+  },
+  {
+    id: "approccio",
+    heading: "Pronto a partire?",
+    tip: "Prima di decidere puoi verificare costi, tempi e cosa ti consegniamo.",
+    links: [
+      ["prezzi", "Vedi costi e tempi"],
+      ["faq", "Leggi le risposte"],
+      ["preventivo", "Inizia un progetto"],
+    ],
+  },
+  {
+    id: "prezzi",
+    heading: "Facciamo i conti?",
+    tip: "Scegli un servizio per vedere il prezzo di partenza e i tre pagamenti.",
+    links: [
+      ["servizi", "Cosa comprende"],
+      ["faq", "Domande frequenti"],
+      ["preventivo", "Chiedi un preventivo"],
+    ],
+  },
+  {
+    id: "faq",
+    heading: "Ancora dubbi?",
+    tip: "Puoi raccontarci cosa vuoi ottenere, anche se non sai quale servizio scegliere.",
+    links: [
+      ["preventivo", "Parlaci del progetto"],
+      ["servizi", "Esplora i servizi"],
+      ["prezzi", "Confronta i prezzi"],
+    ],
+  },
+  {
+    id: "preventivo",
+    heading: "Cosa scrivere?",
+    tip: "Prova con una frase come «Vorrei ricevere le prenotazioni dal sito senza dover richiamare ogni cliente».",
+    links: [
+      ["servizi", "Guarda altri esempi"],
+      ["prezzi", "Confronta i prezzi"],
+      ["faq", "Domande frequenti"],
+    ],
+  },
 ];
 export function Guide() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const dock = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const sections = stops.map(([id]) => document.getElementById(id));
+    const sections = stops.map(({ id }) => document.getElementById(id));
     const controls = document.querySelectorAll<HTMLElement>(
       ".ticket,.start-actions button,.rail-controls,.runway,#scelta,.picker,.service-disclosure",
     );
@@ -139,6 +184,7 @@ export function Guide() {
         className="pip-dock"
         ref={dock}
         aria-label="Apri la guida di Pip"
+        aria-expanded={open}
         aria-haspopup="dialog"
         hidden={!step && !open}
         onClick={() => setOpen(true)}
@@ -146,28 +192,20 @@ export function Guide() {
         <Pip key={step} pose="face" sizes="68px" />
       </button>
       {open && (
-        <Dialog
-          className="guide"
-          labelId="guide-heading"
-          onClose={() => setOpen(false)}
+        <Wayfinder
+          guide
+          close={() => setOpen(false)}
+          heading={stops[step].heading}
+          links={stops[step].links}
+          footer={
+            <a href="#inizio" className="way-up" onClick={() => setOpen(false)}>
+              Torna in cima <Icon name="arrow" />
+            </a>
+          }
         >
-          <Pip pose="face" sizes="84px" />
-          <h2 id="guide-heading">Ti guido io!</h2>
-          <p>{stops[step][2]}</p>
-          <nav aria-label="Scorciatoie di Pip">
-            {stops.map(([id, title], i) => (
-              <a
-                key={id}
-                href={"#" + id}
-                aria-current={i === step ? "location" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {title}
-                <Icon name="arrow" />
-              </a>
-            ))}
-          </nav>
-        </Dialog>
+          <Pip pose="work" sizes="128px" />
+          <p>{stops[step].tip}</p>
+        </Wayfinder>
       )}
     </>
   );

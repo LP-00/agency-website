@@ -7,6 +7,7 @@ import "./passo.css";
 import "./studio.css";
 import "./lift.css";
 import "./kit.css";
+import "./navigation.css";
 const display = localFont({src:"../public/fonts/bricolage.woff2",variable:"--display",weight:"200 800",display:"swap"});
 
 const manrope = localFont({

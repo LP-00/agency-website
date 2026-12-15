@@ -1,0 +1,372 @@
+/* One navigation language, two roles: section index and contextual help. */
+.dialog.wayfinder {
+  --pad: clamp(18px, 5vw, 28px);
+  width: min(94vw, 460px);
+  height: fit-content;
+  max-height: calc(100dvh - 28px - env(safe-area-inset-bottom));
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 28px;
+  border: 2px solid var(--ink);
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.wayfinder::backdrop {
+  background: #100c20ad;
+  backdrop-filter: blur(5px);
+}
+.wayfinder .dialog-close {
+  background: var(--ink);
+  color: white;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+}
+.wayfinder .dialog-close:hover {
+  color: var(--lime);
+  background: var(--ink);
+}
+.wayfinder :focus-visible {
+  outline: 3px solid #502bb5;
+  outline-offset: 2px;
+}
+.way-head {
+  position: relative;
+  background: var(--lilac);
+  border-bottom: 2px solid;
+  padding: 23px var(--pad) 19px;
+  isolation: isolate;
+}
+.way-head .passo-brand {
+  font-size: 26px;
+  letter-spacing: -0.08em;
+}
+.way-head h2 {
+  font: 800 clamp(52px, 15vw, 72px)/0.96 var(--type);
+  letter-spacing: -0.068em;
+  margin-top: 24px;
+}
+.way-head > img {
+  width: 34%;
+  position: absolute;
+  right: 17%;
+  bottom: -4%;
+  rotate: -10deg;
+  z-index: -1;
+}
+.way-body {
+  padding: 6px var(--pad) max(20px, env(safe-area-inset-bottom));
+}
+.way-body nav a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 14px;
+  min-height: clamp(54px, 8.5dvh, 75px);
+  padding: 6px 0;
+  font: 730 clamp(23px, 6.6vw, 32px)/1.1 var(--type);
+  letter-spacing: -0.043em;
+}
+.way-body nav a + a {
+  border-top: 1px solid #17151e2b;
+}
+.way-body nav img {
+  width: 42px;
+}
+.way-body nav svg {
+  width: 23px;
+}
+.way-action,
+.way-up {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 55px;
+  width: 100%;
+  font: 720 18px/1.1 var(--type);
+  letter-spacing: -0.03em;
+  border-radius: 40px;
+  margin-top: 14px;
+  background: var(--lime);
+  border: 2px solid;
+  box-shadow: 0 3px var(--ink);
+}
+.way-action svg,
+.way-up svg {
+  width: 21px;
+}
+.way-action:active {
+  translate: 0 2px;
+  box-shadow: none;
+}
+.way-label {
+  font: 740 12px/1 var(--type);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.guide .way-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  gap: 12px 6px;
+  align-items: center;
+}
+.guide .way-label {
+  grid-column: 1/-1;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+}
+.guide .way-head h2 {
+  font-size: clamp(32px, 9vw, 43px);
+  text-wrap: balance;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.guide .way-head > img {
+  position: static;
+  width: 100%;
+  rotate: 6deg;
+}
+.guide .way-head p {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  text-wrap: pretty;
+  grid-column: 1/-1;
+}
+.guide .way-body nav a {
+  font-size: clamp(18px, 5.4vw, 25px);
+  grid-template-columns: 38px minmax(0, 1fr) 22px;
+  gap: 11px;
+  min-height: clamp(57px, 8dvh, 72px);
+  padding-inline: 9px;
+}
+.guide .way-body nav a:first-child {
+  background: var(--lime);
+  border: 1.5px solid;
+  border-radius: 16px;
+  padding: 8px 12px;
+  margin: 12px -5px 6px;
+  box-shadow: 0 3px;
+}
+.guide .way-body nav a:nth-child(2) {
+  border: 0;
+}
+.way-up {
+  box-shadow: none;
+  background: none;
+  border: 0;
+  border-top: 1px solid #17151e2b;
+  border-radius: 0;
+  font-size: 16px;
+  margin: 0;
+  padding-top: 10px;
+  min-height: 44px;
+  gap: 8px;
+}
+.way-up svg {
+  rotate: -90deg;
+  width: 17px;
+}
+@media (max-height: 680px) {
+  .way-head {
+    padding-block: 15px;
+  }
+  .way-head h2 {
+    margin-top: 12px;
+    font-size: 46px;
+  }
+  .way-head > img {
+    width: 110px;
+    right: 18%;
+  }
+  .guide .way-head {
+    gap: 9px 5px;
+    padding-top: 26px;
+  }
+  .guide .way-head > img {
+    max-width: 90px;
+  }
+  .guide .way-head p {
+    font-size: 15px;
+  }
+  .way-body nav a {
+    min-height: 51px;
+    grid-template-columns: 34px minmax(0, 1fr) 22px;
+  }
+  .way-body nav img {
+    width: 34px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wayfinder[open] {
+    animation: arrive 0.24s var(--ease-out);
+  }
+  .wayfinder[open] .way-head img {
+    animation: hop 4s ease-in-out infinite;
+  }
+  .way-body nav :is(img, svg) {
+    transition: transform 0.18s;
+  }
+  .way-body nav a:is(:hover, :focus-visible) img {
+    transform: rotate(-9deg) scale(1.09);
+  }
+  .way-body nav a:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+}
+/* All prices are directly selectable, including small phones. */
+.price-list .pick-price input {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  border-radius: inherit;
+  z-index: 1;
+}
+.pick-price:has(:focus-visible) {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+}
+.pick-price:has(:checked) svg {
+  background: var(--ink);
+  color: var(--lime);
+  border-radius: 100%;
+  padding: 2px;
+}
+@media (max-width: 939px) {
+  #prezzi {
+    scroll-margin-top: -24px;
+  }
+  .price-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin: 0 0 16px;
+  }
+  .price-list legend {
+    font: 650 clamp(16px, 4.35vw, 21px)/1.2 var(--type);
+    margin-bottom: 13px;
+    letter-spacing: -0.02em;
+  }
+  .pick-price {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 2px 8px;
+    cursor: pointer;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 3px #a5a1b1;
+    font: 690 clamp(13px, 3.55vw, 18px)/1.12 var(--type);
+    letter-spacing: -0.025em;
+    transition:
+      background 0.16s,
+      translate 0.16s;
+  }
+  .pick-price img {
+    width: clamp(30px, 8.8vw, 48px);
+  }
+  .pick-price svg {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+  }
+  .pick-price strong {
+    display: none;
+  }
+  .pick-price:has(:checked) {
+    background: var(--lime);
+    box-shadow: 0 1px #93b41e;
+    translate: 0 2px;
+  }
+  .pick-price:has(:checked) svg {
+    opacity: 1;
+  }
+  .pick-price:active {
+    translate: 0 3px;
+  }
+  .ticket-total h3 {
+    display: block;
+    font: 750 clamp(21px, 5.5vw, 28px)/1.1 var(--type);
+    letter-spacing: -0.045em;
+  }
+  .ticket-total {
+    padding: 12px 0;
+  }
+  .ticket-total p {
+    font-size: 14px;
+    margin: 3px 0;
+  }
+  .ticket-total strong {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+  .ticket-total img {
+    width: 24%;
+  }
+  .ticket-total small {
+    margin-top: 5px;
+  }
+  .budget .money-intro {
+    margin-bottom: 16px;
+  }
+  .budget .ticket h4 {
+    margin-top: 15px;
+    margin-bottom: 6px;
+  }
+  .budget .ticket .fine {
+    margin: 10px 0 12px;
+  }
+  .budget .ticket .payment-stages li {
+    padding-block: 8px;
+  }
+  .budget .ticket {
+    padding-bottom: 16px;
+  }
+  .budget {
+    padding-block: 25px 32px;
+  }
+}
+@media (max-width: 359px) {
+  .price-list {
+    gap: 7px;
+  }
+  .pick-price {
+    font-size: 12px;
+  }
+  .pick-price svg {
+    width: 14px;
+    height: 14px;
+    right: 4px;
+  }
+  .guide .way-head h2 {
+    font-size: 29px;
+  }
+  .guide .way-body nav a {
+    font-size: 17px;
+  }
+  .way-action {
+    font-size: 16px;
+  }
+}

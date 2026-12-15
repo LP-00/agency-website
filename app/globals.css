@@ -1135,23 +1135,6 @@ h2:focus {
   padding: 0;
   color: #b8b9b2;
 }
-.menu-dialog {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.menu-dialog nav a,
-.menu-dialog nav button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 36px;
-  letter-spacing: -0.04em;
-  border-bottom: 1px solid var(--border);
-  padding: 18px 0;
-  width: 100%;
-  text-align: left;
-}
 @media (hover: hover) {
   .button-light:hover {
     background: #dedad0;

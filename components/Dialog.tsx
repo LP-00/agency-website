@@ -6,11 +6,13 @@ export function Dialog({
   onClose,
   labelId,
   className = "",
+  dismissOutside = false,
 }: {
   children: React.ReactNode;
   onClose: () => void;
   labelId: string;
   className?: string;
+  dismissOutside?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -55,6 +57,18 @@ export function Dialog({
       ref={ref}
       className={`dialog ${className}`}
       aria-labelledby={labelId}
+      onClick={(event) => {
+        if (!dismissOutside || event.target !== event.currentTarget) return;
+        const { left, right, top, bottom } =
+          event.currentTarget.getBoundingClientRect();
+        if (
+          event.clientX < left ||
+          event.clientX > right ||
+          event.clientY < top ||
+          event.clientY > bottom
+        )
+          onClose();
+      }}
       onKeyDown={keepFocus}
       onCancel={(event) => {
         event.preventDefault();

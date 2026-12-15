@@ -104,7 +104,7 @@ body {
 .lift h1,
 .section-heading h2,
 .passo-final .final-copy h2,
-.guide h2,
+
 .quote-dialog h2 {
   font: 800 clamp(42px, 11vw, 70px)/0.94 var(--type);
   letter-spacing: -0.068em;
@@ -538,46 +538,6 @@ body {
 }
 body:has(.start-form:focus-within) .pip-dock {
   visibility: hidden;
-}
-.dialog.guide {
-  background: var(--lilac);
-  color: var(--ink);
-  padding: 26px 26px 18px;
-  max-width: min(420px, 94vw);
-  height: fit-content;
-  max-height: 92dvh;
-  border-radius: 28px;
-  margin: auto;
-}
-.guide .dialog-close {
-  background: var(--ink);
-  color: white;
-}
-.guide img {
-  width: 66px;
-  margin-bottom: 12px;
-}
-.guide h2 {
-  font-size: 38px;
-}
-.guide p {
-  line-height: 1.35;
-  margin: 12px 0 24px;
-}
-.guide nav a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: 650 18px var(--type);
-  min-height: 47px;
-  border-top: 1px solid #0004;
-}
-.guide nav a[aria-current] {
-  background: var(--lime);
-}
-.guide nav a svg {
-  width: 22px;
-  rotate: -45deg;
 }
 .section-heading .eyebrow {
   justify-content: start;

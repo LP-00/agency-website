@@ -1,7 +1,7 @@
 # PASSO — Digital studio
 
 Landing editoriale mobile-first in italiano, con identità PASSO, immagini originali e composizioni responsive.
-**Versione 4.1.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
+**Versione 4.2.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
 
 ## Avvio
 
@@ -93,4 +93,4 @@ npm run qa:screenshots
 
 Le acquisizioni complete coprono 375 × 812, 390 × 844, 430 × 932, 768 × 1024, 1280 × 800 e 1440 × 900. Ogni acquisizione registra overflow, dimensioni delle sezioni ed errori browser. I test verificano intent, storage, interazioni, form e audit axe WCAG A/AA.
 
-I test coprono anche le sei varianti della hero, la guida di Pip, i sei prezzi e i relativi pagamenti, la navigazione da tastiera, la riduzione del movimento e il passaggio dal brief al preventivo. Anteprime in `qa/v410`.
+I test coprono anche le sei varianti della hero, la guida di Pip, i sei prezzi e i relativi pagamenti, la navigazione da tastiera, la riduzione del movimento e il passaggio dal brief al preventivo. Anteprime in `qa/v420`.

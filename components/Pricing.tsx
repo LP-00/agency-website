@@ -38,38 +38,31 @@ export function Pricing() {
           <Kit name="calc" />
         </div>
         <fieldset className="price-list">
-          <legend>Scegli il servizio</legend>
+          <legend>Scegli un servizio per vedere i costi</legend>
           {options.map((s) => (
             <label key={s.id} className="pick-price">
               <input
                 type="radio"
                 name="estimate"
+                value={s.id}
+                aria-label={s.shortTitle}
                 checked={s === item}
                 onChange={() => setEstimate(s.id)}
               />
               <Kit name={s.id} small />
-              <span>{s.shortTitle}</span>
+              <span>
+                {s.id === "software"
+                  ? "Gestionale"
+                  : s.id === "iot"
+                    ? "IoT + AI"
+                    : s.shortTitle}
+              </span>
               <strong>da {s.price} €</strong>
-              <Icon name="arrow" />
+              <Icon name={item === s ? "check" : "arrow"} />
             </label>
           ))}
         </fieldset>
         <div className="ticket">
-          <label className="price-menu">
-            <span>Scegli il servizio</span>
-            <Kit name={item.id} small />
-            <select
-              value={item.id}
-              onChange={(event) => setEstimate(event.target.value)}
-            >
-              {options.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.shortTitle}
-                </option>
-              ))}
-            </select>
-            <Icon name="arrow" />
-          </label>
           <div aria-live="polite" aria-atomic="true">
             <div className="ticket-total">
               <div>
@@ -98,8 +91,8 @@ export function Pricing() {
             </ol>
           </div>
           <p className="fine">
-            Esempio sul prezzo di partenza. Fissiamo il totale insieme prima di
-            iniziare. Saldo a rate su richiesta.
+            Concordiamo il totale prima di iniziare. Puoi pagare il saldo a
+            rate.
           </p>
           <QuoteButton className="go" intent={item.intent} service={item.title}>
             <span className="sr-only">

@@ -404,59 +404,13 @@
   bottom: -5%;
   rotate: 8deg;
 }
-.price-list {
-  display: none;
-}
+
 .ticket {
   color: var(--ink);
   border-radius: 25px;
   background: var(--paper);
   padding: 0 18px 19px;
   position: relative;
-}
-.price-menu {
-  display: block;
-  position: relative;
-  background: var(--lilac);
-  border-radius: 25px 25px 0 0;
-  padding: 12px 16px 14px;
-  margin: 0 -18px;
-}
-.price-menu > span {
-  display: block;
-  font: 690 16px var(--type);
-  margin-bottom: 8px;
-}
-.price-menu select {
-  display: block;
-  appearance: none;
-  width: 100%;
-  background: white;
-  color: var(--ink);
-  border: 1.5px solid;
-  border-radius: 14px;
-  min-height: 56px;
-  font: 680 16px var(--type);
-  letter-spacing: -0.035em;
-  padding: 0 32px 0 48px;
-  cursor: pointer;
-  box-shadow: 0 2px var(--ink);
-}
-.price-menu img,
-.price-menu svg {
-  position: absolute;
-  pointer-events: none;
-  bottom: 26px;
-  width: 32px;
-  left: 25px;
-}
-.price-menu svg {
-  width: 19px;
-  height: 19px;
-  left: auto;
-  right: 28px;
-  bottom: 32px;
-  rotate: 90deg;
 }
 .ticket-total {
   position: relative;
@@ -620,7 +574,7 @@
     cursor: pointer;
     gap: 13px;
     padding: 8px 14px;
-    border: 1px solid #ffffff47;
+    border: 1px solid #ffffff70;
     border-radius: 15px;
     position: relative;
     font: 600 clamp(17px, 1.52vw, 22px) var(--type);
@@ -686,9 +640,7 @@
     font-size: 28px;
     margin-top: 24px;
   }
-  .price-menu {
-    display: none;
-  }
+
   .perforation {
     margin-inline: -30px;
   }

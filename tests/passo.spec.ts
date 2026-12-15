@@ -1,5 +1,30 @@
 import { test, expect } from "@playwright/test";
 
+test("the navigation sheets dismiss and price choices work without opening a dropdown", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const menu = page.getByRole("button", { name: "Apri menu" });
+  await menu.click();
+  await expect(page.locator(".way-body nav a")).toHaveCount(5);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.mouse.click(4, 4);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await menu.click();
+  await page.getByRole("link", { name: "Prezzi", exact: true }).click();
+  const options = page.locator(".pick-price input");
+  await expect(options).toHaveCount(6);
+  for (const option of await options.all())
+    await expect(option).toBeInViewport({ ratio: 1 });
+  await options.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(options.nth(1)).toBeChecked();
+  await expect(page.locator(".ticket-total strong")).toHaveText("4.500 €");
+});
+
 test("service shortcuts lead to the matching payment plan and preserve it on closing the quote", async ({
   page,
 }) => {
@@ -10,12 +35,16 @@ test("service shortcuts lead to the matching payment plan and preserve it on clo
     ratio: 0.8,
   });
   await page.locator(".service-from").nth(1).click();
-  await expect(page.locator(".price-menu select")).toHaveValue("website");
+  await expect(page.locator(".pick-price input:checked")).toHaveValue(
+    "website",
+  );
   await expect(page.locator(".ticket-total strong")).toHaveText("4.500 €");
   await page.locator(".ticket .go").click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.locator(".price-menu select")).toHaveValue("website");
+  await expect(page.locator(".pick-price input:checked")).toHaveValue(
+    "website",
+  );
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(page.locator(".pick-price input").nth(1)).toBeChecked();
   await page.locator(".pick-price").nth(4).click();
@@ -32,7 +61,7 @@ test("Pip jumps, opens its section guide and navigates to the estimate", async (
   await page.locator(".runway a").click();
   await expect(page).toHaveURL(/#lavori$/);
   await page.locator(".pip-dock").click();
-  await page.getByRole("link", { name: "Calcola le tranche" }).click();
+  await page.getByRole("link", { name: "Confronta i prezzi" }).click();
   await expect(page).toHaveURL(/#prezzi$/);
   await expect(page.locator(".ticket")).toBeInViewport();
 });
@@ -156,7 +185,7 @@ test("seven services, six stated prices and payment terms agree; rails support k
   const prices = ["1.200", "4.500", "8.500", "7.500", "10.000", "10.000"];
   for (const [i, price] of prices.entries()) {
     await expect(page.locator(".service-from").nth(i)).toContainText(price);
-    await page.locator(".price-menu select").selectOption({ index: i });
+    await page.locator(".pick-price").nth(i).click();
     await expect(page.locator(".ticket-total strong")).toContainText(price);
     const amounts = await page
       .locator(".payment-stages li strong")
