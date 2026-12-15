@@ -627,35 +627,6 @@ body:has(.start-form:focus-within) .pip-dock {
   border-radius: 99px;
   background: transparent;
 }
-.passo-work .project-spread {
-  border-radius: 24px;
-  padding: 12px;
-  background: #ffb3cb;
-  overflow: hidden;
-  gap: 12px;
-}
-.passo-work .project:nth-child(even) .project-spread {
-  background: #ff9367;
-}
-.passo-work .project-spread .rail-track {
-  margin-inline: 0;
-  padding-inline: 0;
-  width: 100%;
-}
-.passo-work .cover {
-  color: var(--ink);
-  aspect-ratio: 2.5;
-}
-.passo-work .cover svg {
-  background: white;
-}
-.passo-work .project-gallery {
-  min-width: 0;
-  margin: 0;
-}
-.passo-work .project-slide {
-  flex-basis: 67%;
-}
 .passo-work .project-list {
   gap: 52px;
 }
@@ -766,154 +737,6 @@ body:has(.start-form:focus-within) .pip-dock {
 .process li:nth-child(3) {
   background: var(--lime);
 }
-.budget {
-  background: var(--ink);
-  color: white;
-}
-.budget .container {
-  display: grid;
-  gap: 26px;
-}
-.budget .eyebrow {
-  color: var(--lime);
-}
-.budget .section-heading {
-  margin: 0;
-}
-.budget legend {
-  font-size: 16px;
-  margin-bottom: 16px;
-}
-.pick-price {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  border-bottom: 1px solid #ffffff3a;
-  min-height: 54px;
-  font: 550 clamp(15px, 3.8vw, 19px) var(--type);
-  letter-spacing: -0.02em;
-  cursor: pointer;
-}
-.pick-price strong {
-  margin-left: auto;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.pick-price input {
-  appearance: none;
-  flex: none;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-}
-.pick-price input:checked {
-  background: var(--lime);
-  box-shadow: inset 0 0 0 3px var(--ink);
-}
-.pick-price:has(:checked),
-.pick-price:hover {
-  color: var(--lime);
-}
-.ticket {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 24px 18px;
-  border-radius: 24px;
-  position: relative;
-}
-.ticket > p:first-child {
-  font: 750 27px/1 var(--type);
-  letter-spacing: -0.045em;
-}
-.ticket-total {
-  border-top: 2px dashed #14121836;
-  margin-top: 18px;
-  padding-top: 18px;
-  display: grid;
-  gap: 5px;
-  font-weight: 650;
-  font-size: 14px;
-}
-.ticket-total strong {
-  font: 760 clamp(45px, 11vw, 76px)/1 var(--type);
-  letter-spacing: -0.065em;
-}
-.ticket-total small {
-  font-size: 14px;
-}
-.split-bar {
-  display: flex;
-  gap: 4px;
-  margin: 26px 0 16px;
-}
-.split-bar i {
-  height: 16px;
-  border-radius: 6px;
-  background: var(--c);
-}
-.split-bar i:first-child,
-.ticket li:first-child {
-  --c: #bce22d;
-}
-.split-bar i:nth-child(2),
-.ticket li:nth-child(2) {
-  --c: #ff9968;
-}
-.split-bar i:last-child,
-.ticket li:last-child {
-  --c: #b4a1ff;
-}
-.ticket .payment-stages {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin: 0;
-}
-.ticket .payment-stages li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  line-height: 1.25;
-  font-size: clamp(13px, 3.55vw, 16px);
-  text-align: left;
-}
-.ticket li strong {
-  margin-left: auto;
-  white-space: nowrap;
-}
-.ticket .counter {
-  min-width: 46px;
-  font-weight: 800;
-  text-align: center;
-  padding: 5px 4px;
-  background: var(--c);
-  border-radius: 7px;
-}
-.ticket .counter-unit {
-  font-size: inherit;
-  padding: 0;
-}
-.ticket .fine {
-  font-size: 13px;
-  margin: 22px 0;
-  line-height: 1.5;
-}
-.ticket .go {
-  width: 100%;
-  background: var(--ink);
-  color: white;
-}
-.ticket .go span[aria-hidden] {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.ticket .go svg {
-  width: 21px;
-  height: 21px;
-  color: var(--lime);
-}
 .faq-item h3 button {
   font-family: var(--type);
   font-weight: 650;
@@ -1007,9 +830,7 @@ body:has(.start-form:focus-within) .pip-dock {
   .process li h3 {
     font-size: clamp(24px, 2.45vw, 36px);
   }
-  .ticket {
-    padding: 36px;
-  }
+
   .passo-final .final-copy img {
     max-width: 260px;
     right: 5%;
@@ -1022,31 +843,6 @@ body:has(.start-form:focus-within) .pip-dock {
   }
 }
 @media (min-width: 900px) {
-  .passo-work .project-spread {
-    padding: 22px;
-    gap: 20px;
-  }
-  .passo-work .cover {
-    aspect-ratio: auto;
-  }
-  .passo-work .project-slide {
-    flex-basis: calc(50% - 7px);
-  }
-  .budget .container {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 7vw;
-    align-items: start;
-  }
-  .budget fieldset {
-    grid-area: 2/1;
-  }
-  .budget .ticket {
-    grid-area: 1/2/3/3;
-    align-self: center;
-  }
-  .pick-price {
-    min-height: 62px;
-  }
   .passo-final .final-copy img {
     position: static;
     width: min(78%, 350px);
@@ -1077,9 +873,7 @@ body:has(.start-form:focus-within) .pip-dock {
     transform: translateY(-8px) rotate(-1deg);
   }
 }
-.ticket .payment-stages li {
-  flex-direction: row;
-}
+
 .lift .intent-options .intent-option:nth-child(4) {
   grid-column: auto;
 }

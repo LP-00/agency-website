@@ -1,19 +1,16 @@
 import { SectionHeading } from "./SectionHeading";
 import { Pip } from "./Pip";
-import { Icon } from "./Icon";
+import { MethodArt } from "./MethodArt";
 const steps = [
   [
-    "file",
     "Tu porti il problema.",
     "In una prima call capiamo dove perdi tempo o clienti. Ricevi una proposta con tempi e prezzo prima di decidere.",
   ],
   [
-    "revision",
     "Proviamo la soluzione.",
     "Disegniamo le schermate, sviluppiamo le funzioni e le proviamo con te. Le revisioni concordate sono incluse.",
   ],
   [
-    "key",
     "Le chiavi sono tue.",
     "Andiamo online dopo la tua approvazione. Al saldo ti consegniamo il progetto, senza canoni obbligatori per tenerlo.",
   ],
@@ -39,10 +36,10 @@ export function Process() {
           </div>
         </div>
         <ol>
-          {steps.map(([icon, title, copy], i) => (
+          {steps.map(([title, copy], i) => (
             <li key={title}>
               <div>
-                <Icon name={icon} />
+                <MethodArt index={i} />
                 <span>0{i + 1}</span>
               </div>
               <h3>{title}</h3>

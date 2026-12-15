@@ -3,12 +3,14 @@ import { useState } from "react";
 import { services } from "@/data/services";
 import { SectionHeading } from "./SectionHeading";
 import { WordReveal } from "./WordReveal";
-import { ServiceArt } from "./ServiceArt";
+import { Kit, Doodles } from "./Kit";
+import { useAgency } from "./AgencyProvider";
 import { DisclosurePanel } from "./DisclosurePanel";
 import { QuoteButton } from "./QuoteButton";
 import { Icon } from "./Icon";
 import { HorizontalRail } from "./HorizontalRail";
 export function Services() {
+  const { setEstimate } = useAgency();
   const [expanded, setExpanded] = useState<string | null>(null);
   return (
     <section
@@ -17,16 +19,19 @@ export function Services() {
       aria-labelledby="services-heading"
     >
       <div className="container">
-        <SectionHeading
-          eyebrow="Servizi"
-          id="services-heading"
-        >
-          <WordReveal text="Cosa ti serve" /><br/>davvero?
+        <SectionHeading eyebrow="Servizi" id="services-heading">
+          <WordReveal text="Cosa ti serve" />
+          <br />
+          davvero?
         </SectionHeading>
         <HorizontalRail
           label="Servizi"
           className="service-collection grid-on-desktop"
-
+          shortcuts={services.map((s) => ({
+            label: s.shortTitle,
+            icon: <Kit name={s.id} small />,
+          }))}
+          onShortcut={() => setExpanded(null)}
         >
           {services.map((s, i) => (
             <article className="service-poster" key={s.id}>
@@ -34,19 +39,32 @@ export function Services() {
                 <span className="eyebrow">
                   /{String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="service-from">
-                  {s.price ? (
-                    <>
-                      Da <strong>{s.price} €</strong>
-                    </>
-                  ) : (
-                    "Su misura"
-                  )}
-                </span>
+                {s.price ? (
+                  <a
+                    className="service-from"
+                    href="#prezzi"
+                    onClick={() => setEstimate(s.id)}
+                    aria-label={
+                      "Vedi i pagamenti per " +
+                      s.title +
+                      " da " +
+                      s.price +
+                      " €"
+                    }
+                  >
+                    Da <strong>{s.price} €</strong>
+                    <Icon name="arrow" />
+                  </a>
+                ) : (
+                  <span className="service-from">Su misura</span>
+                )}
               </div>
-              <ServiceArt name={s.image} />
+              <div className="toy service-art">
+                <Doodles />
+                <Kit name={s.id} />
+              </div>
               <div className="service-poster-copy">
-                <h3>{s.title}</h3>
+                <h3>{s.shortTitle}</h3>
                 <p>{s.note}</p>
                 <button
                   className="service-row service-disclosure"
@@ -54,7 +72,9 @@ export function Services() {
                   aria-controls={`service-${i}`}
                   onClick={() => setExpanded(expanded === s.id ? null : s.id)}
                 >
-                  <span>Vedi esempi</span>
+                  <span>
+                    {expanded === s.id ? "Chiudi esempi" : "Vedi esempi"}
+                  </span>
                   <Icon name="plus" />
                 </button>
                 <DisclosurePanel

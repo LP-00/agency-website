@@ -132,7 +132,7 @@ test("menu, service disclosures, FAQ, carousel and price selection", async ({
     .poll(() => gallery.evaluate((el) => el.scrollLeft))
     .toBeGreaterThan(100);
   await expect(gallery.locator('img[src*="florame-fiorista"]')).toHaveCount(1);
-  await page.locator(".pick-price").filter({hasText:"E-commerce"}).click();
+  await page.locator(".price-menu select").selectOption("commerce");
   await page
     .getByRole("button", {
       name: "Richiedi un preventivo per E-commerce",

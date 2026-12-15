@@ -1,5 +1,27 @@
 import { test, expect } from "@playwright/test";
 
+test("service shortcuts lead to the matching payment plan and preserve it on closing the quote", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.locator(".picker button").nth(1).click();
+  await expect(page.locator(".service-poster").nth(1)).toBeInViewport({
+    ratio: 0.8,
+  });
+  await page.locator(".service-from").nth(1).click();
+  await expect(page.locator(".price-menu select")).toHaveValue("website");
+  await expect(page.locator(".ticket-total strong")).toHaveText("4.500 €");
+  await page.locator(".ticket .go").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".price-menu select")).toHaveValue("website");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator(".pick-price input").nth(1)).toBeChecked();
+  await page.locator(".pick-price").nth(4).click();
+  await expect(page.locator(".ticket-total strong")).toHaveText("10.000 €");
+});
+
 test("Pip jumps, opens its section guide and navigates to the estimate", async ({
   page,
 }) => {
@@ -81,11 +103,14 @@ test("service visuals stay descriptive and the footer links back to the hero", a
   expect(selector.fontSize).toBeGreaterThanOrEqual(13);
   expect(selector.iconWidth).toBeGreaterThanOrEqual(19);
   for (const [index, image] of [
-    [2, "commerce-v6"],
-    [4, "ai-app-v6"],
-    [5, "iot-v6"],
-    [6, "other-v6"],
-  ] as const) {
+    "landing",
+    "website",
+    "commerce",
+    "software",
+    "ai-app",
+    "iot",
+    "other",
+  ].entries()) {
     await expect(
       page.locator(".service-poster .service-art img").nth(index),
     ).toHaveAttribute("src", new RegExp(`${image}\\.webp$`));
@@ -131,7 +156,7 @@ test("seven services, six stated prices and payment terms agree; rails support k
   const prices = ["1.200", "4.500", "8.500", "7.500", "10.000", "10.000"];
   for (const [i, price] of prices.entries()) {
     await expect(page.locator(".service-from").nth(i)).toContainText(price);
-    await page.locator(".pick-price").nth(i).click();
+    await page.locator(".price-menu select").selectOption({ index: i });
     await expect(page.locator(".ticket-total strong")).toContainText(price);
     const amounts = await page
       .locator(".payment-stages li strong")

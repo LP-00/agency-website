@@ -29,12 +29,12 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M12 17v5M5 8a10 10 0 0 1 14 0M8 11a6 6 0 0 1 8 0M2 5a14 14 0 0 1 20 0" />
     </>
   ),
-  arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
-  external: <path d="M6 18 18 6M6 6h12v12" />,
-  close: <path d="m6 6 12 12M6 18 18 6" />,
-  plus: <path d="M5 12h14M12 5v14" />,
-  check: <path d="m5 12 4 4L19 6" />,
-  menu: <path d="M4 8h16M4 16h16" />,
+  arrow: <path strokeWidth="2.35" d="M3 12h17M13 4.5q2 5 8 7.5-6 2.5-8 7.5" />,
+  external: <path strokeWidth="2.4" d="M5 19 19 5M7 5h12v12" />,
+  close: <path strokeWidth="2.5" d="m6 6 12 12M6 18 18 6" />,
+  plus: <path strokeWidth="2.4" d="M4 12h16M12 4v16" />,
+  check: <path strokeWidth="2.7" d="m4 12 5.2 5.2L20 6" />,
+  menu: <path strokeWidth="2.5" d="M4 8h16M4 16h11m5 0h.1" />,
   key: (
     <>
       <circle cx="8" cy="9" r="4" />

@@ -1,7 +1,7 @@
 # PASSO — Digital studio
 
 Landing editoriale mobile-first in italiano, con identità PASSO, immagini originali e composizioni responsive.
-**Versione 4.0.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
+**Versione 4.1.0** · Next.js App Router · React · TypeScript · Tailwind CSS 4.
 
 ## Avvio
 
@@ -62,7 +62,7 @@ public/projects/mobile/1719-02.webp
 
 Acquisiti il 30 ottobre 2026 con viewport mobile 390 × 844 px, DPR 2, senza cornici aggiunte. `node scripts/capture-mobile-projects.mjs` acquisisce nuovamente le pagine pubbliche e genera i WebP responsive; `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` permette di indicare il browser locale. L'hub usa la demo pubblica. I vecchi screenshot desktop e placeholder non sono più mostrati. I loghi decorativi sono centrati sul blocco numero e nome. Le rail consentono lo scorrimento orizzontale; i gesti verticali scorrono la pagina anche sopra servizi e prezzi.
 
-La versione 4 introduce Pip, la guida interattiva, e una stima delle tranche sul prezzo iniziale di ciascun servizio. Le quattro pose della mascotte e il cielo sono immagini generate per PASSO, esportate in WebP a tre risoluzioni in public/passo. Le copertine dei progetti sono illustrative, le schermate mobile provengono dai siti reali. Bricolage Grotesque è distribuito localmente con licenza in public/fonts. Il preventivo resta in modalità demo in assenza di NEXT_PUBLIC_QUOTE_ENDPOINT.
+La versione 4 introduce Pip, la guida interattiva, e una stima delle tranche sul prezzo iniziale di ciascun servizio. Le quattro pose della mascotte e il cielo sono immagini generate per PASSO, esportate in WebP a tre risoluzioni in public/passo. La versione 4.1 presenta solo schermate mobile dei siti reali, con sticker e icone 3D originali generati per PASSO in public/kit. Il riepilogo dei prezzi mostra lo stesso servizio selezionato sulla scheda e le tre quote in euro. Bricolage Grotesque è distribuito localmente con licenza in public/fonts. Il preventivo resta in modalità demo in assenza di NEXT_PUBLIC_QUOTE_ENDPOINT.
 
 ## Struttura
 
@@ -93,4 +93,4 @@ npm run qa:screenshots
 
 Le acquisizioni complete coprono 375 × 812, 390 × 844, 430 × 932, 768 × 1024, 1280 × 800 e 1440 × 900. Ogni acquisizione registra overflow, dimensioni delle sezioni ed errori browser. I test verificano intent, storage, interazioni, form e audit axe WCAG A/AA.
 
-I test coprono anche le sei varianti della hero, la guida di Pip, i sei prezzi e i relativi pagamenti, la navigazione da tastiera, la riduzione del movimento e il passaggio dal brief al preventivo. Anteprime in `qa/v400`.
+I test coprono anche le sei varianti della hero, la guida di Pip, i sei prezzi e i relativi pagamenti, la navigazione da tastiera, la riduzione del movimento e il passaggio dal brief al preventivo. Anteprime in `qa/v410`.

@@ -7,6 +7,7 @@ import { ProjectVisual } from "./ProjectVisual";
 import { HorizontalRail } from "./HorizontalRail";
 import { WordReveal } from "./WordReveal";
 import { Icon } from "./Icon";
+import { Kit } from "./Kit";
 export function SelectedWork() {
   return (
     <section
@@ -16,7 +17,9 @@ export function SelectedWork() {
     >
       <div className="container">
         <SectionHeading eyebrow="I nostri progetti" id="work-heading">
-          <WordReveal text="Dal vivo è" /><br/>ancora meglio.
+          <WordReveal text="Dal vivo è" />
+          <br />
+          ancora meglio.
         </SectionHeading>
         <div className="project-list">
           {projects.map((project) => (
@@ -52,34 +55,38 @@ export function SelectedWork() {
                   ))}
                 </ul>
               </div>
-              <div className="project-spread">
-              <a className="cover" href={project.url} target="_blank" rel="noreferrer" aria-label={`Visita ${project.name} (nuova scheda)`}>
-                <Image src={asset(`/passo/cover-${project.number}.webp`)} alt="" fill sizes="(min-width: 900px) 42vw, 100vw" />
-                <Icon name="external" />
-              </a>
-              <HorizontalRail
-                label={`Galleria ${project.name}`}
-                className="project-gallery"
-                autoplay
-                controls={false}
-              >
-                {project.images.map((image) => (
-                  <a
-                    className="project-slide"
-                    key={image.src}
-                    href={image.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.name}, ${image.label}. Visita il progetto (nuova scheda)`}
-                  >
-                    <ProjectVisual
-                      src={image.src}
-                      name={project.name}
-                      label={image.label}
-                    />
-                  </a>
-                ))}
-              </HorizontalRail>
+              <div className="showcase">
+                <Kit
+                  name={project.number === "01" ? "flower" : "spritz"}
+                  className="seal seal-top"
+                />
+                <Kit
+                  name={project.number === "01" ? "tulips" : "pasta"}
+                  className="seal seal-bottom"
+                />
+                <HorizontalRail
+                  label={`Galleria ${project.name}`}
+                  className="project-gallery"
+                  autoplay
+                  controls={false}
+                >
+                  {project.images.map((image) => (
+                    <a
+                      className="project-slide"
+                      key={image.src}
+                      href={image.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.name}, ${image.label}. Visita il progetto (nuova scheda)`}
+                    >
+                      <ProjectVisual
+                        src={image.src}
+                        name={project.name}
+                        label={image.label}
+                      />
+                    </a>
+                  ))}
+                </HorizontalRail>
               </div>
             </article>
           ))}

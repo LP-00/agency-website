@@ -1,13 +1,14 @@
 "use client";
 import { intents, type Intent } from "@/data/intents";
-import { Icon, type IconName } from "./Icon";
-const intentIcons: Record<Intent, IconName> = {
-  site: "site",
-  "ai-app": "chip",
-  iot: "sensor",
-  ecommerce: "shop",
-  booking: "calendar",
-  other: "plus",
+import { Icon } from "./Icon";
+import { Kit } from "./Kit";
+const intentIcons: Record<Intent, string> = {
+  site: "landing",
+  "ai-app": "ai-app",
+  iot: "iot",
+  ecommerce: "commerce",
+  booking: "software",
+  other: "other",
 };
 export function IntentSelector({
   value,
@@ -41,7 +42,7 @@ export function IntentSelector({
               onChange={() => onChange(item.id)}
               required={variant === "form"}
             />
-            <Icon name={intentIcons[item.id]} className="intent-glyph" />
+            <Kit name={intentIcons[item.id]} small className="intent-glyph" />
             <span className="radio-mark" aria-hidden="true">
               <Icon name="check" />
             </span>

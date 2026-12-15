@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { services } from "@/data/services";
 import { useAgency } from "./AgencyProvider";
 import { Icon } from "./Icon";
+import { Kit } from "./Kit";
 export function StartProject() {
   const { openQuote, ready } = useAgency();
   const [selected, setSelected] = useState("");
@@ -35,7 +36,7 @@ export function StartProject() {
                 checked={selected === s.id}
                 onChange={() => setSelected(s.id)}
               />
-              <Icon name={selected === s.id ? "check" : "plus"} />
+              {selected === s.id ? <Icon name="check"/> : <Kit name={s.id} small/>}
               <span>{s.shortTitle}</span>
             </label>
           ))}

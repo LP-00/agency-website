@@ -9,7 +9,6 @@ export type Service = {
   description: string;
   examples: string[];
   symbol: "site" | "pages" | "shop" | "calendar";
-  image: string;
   note: string;
 };
 export const services: Service[] = [
@@ -21,7 +20,6 @@ export const services: Service[] = [
     timing: "Circa 2 settimane",
     intent: "site",
     symbol: "site",
-    image: "landing-v4",
     description:
       "Una presenza essenziale, progettata per presentarti bene e trasformare l’interesse in un primo contatto.",
     examples: [
@@ -29,7 +27,7 @@ export const services: Service[] = [
       "Presentazione attività",
       "Richieste e nuovi contatti",
     ],
-    note: "Una pagina per ricevere richieste.",
+    note: "Una pagina per trasformare visite in richieste.",
   },
   {
     id: "website",
@@ -39,7 +37,6 @@ export const services: Service[] = [
     timing: "Circa 4–6 settimane",
     intent: "site",
     symbol: "pages",
-    image: "website-v3",
     description:
       "Contenuti, servizi e identità organizzati in un sito completo, facile da esplorare e da aggiornare.",
     examples: [
@@ -57,7 +54,6 @@ export const services: Service[] = [
     timing: "Circa 6–10 settimane",
     intent: "ecommerce",
     symbol: "shop",
-    image: "commerce-v6",
     description:
       "Un’esperienza di acquisto curata, con prodotti, pagamenti e ordini che lavorano insieme.",
     examples: [
@@ -75,7 +71,6 @@ export const services: Service[] = [
     timing: "Tempistiche su progetto",
     intent: "booking",
     symbol: "calendar",
-    image: "software-v4",
     description:
       "Meno passaggi manuali, più controllo. Strumenti costruiti intorno alle persone e al modo in cui lavori.",
     examples: [
@@ -93,7 +88,6 @@ export const services: Service[] = [
     timing: "Tempistiche su progetto",
     intent: "ai-app",
     symbol: "pages",
-    image: "ai-app-v6",
     description:
       "Applicazioni su misura che integrano l’intelligenza artificiale nei processi, nei contenuti e nei servizi della tua azienda.",
     examples: [
@@ -101,7 +95,7 @@ export const services: Service[] = [
       "Analisi e classificazione dati",
       "Generazione e automazione contenuti",
     ],
-    note: "Chiedi all’AI di trovare un dato in mille file.",
+    note: "Trova risposte nei tuoi documenti con l’AI.",
   },
   {
     id: "iot",
@@ -111,7 +105,6 @@ export const services: Service[] = [
     timing: "Tempistiche su progetto",
     intent: "iot",
     symbol: "site",
-    image: "iot-v6",
     description:
       "Colleghiamo dispositivi, sensori e software per leggere ciò che succede nel mondo reale e trasformarlo in azioni utili.",
     examples: [
@@ -129,7 +122,6 @@ export const services: Service[] = [
     timing: "Da definire insieme",
     intent: "other",
     symbol: "pages",
-    image: "other-v6",
     description:
       "Strumenti e prodotti digitali costruiti intorno a esigenze che non rientrano in una categoria predefinita.",
     examples: [

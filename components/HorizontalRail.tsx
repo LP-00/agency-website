@@ -14,12 +14,16 @@ export function HorizontalRail({
   className = "",
   autoplay = false,
   controls = true,
+  shortcuts,
+  onShortcut,
 }: {
   children: ReactNode;
   label: string;
   className?: string;
   autoplay?: boolean;
   controls?: boolean;
+  shortcuts?: { label: string; icon: ReactNode }[];
+  onShortcut?: () => void;
 }) {
   const rail = useRef<HTMLDivElement>(null);
   const current = useRef(0);
@@ -31,9 +35,11 @@ export function HorizontalRail({
   );
   const suppressClick = useRef(false);
   const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
   const [atEnd, setAtEnd] = useState(false);
   const count = Children.count(children);
   const pauseForInteraction = useCallback(() => {
+    setPicked(null);
     resumeAt.current = Date.now() + 10_000;
     scheduleNext.current?.(10_000);
   }, []);
@@ -133,6 +139,33 @@ export function HorizontalRail({
   }
   return (
     <div className={`horizontal-rail ${className}`}>
+      {shortcuts && (
+        <div className="picker" role="group" aria-label="Vai al servizio">
+          {shortcuts.map(({ label, icon }, i) => (
+            <button
+              type="button"
+              key={label}
+              title={label}
+              aria-label={label}
+              aria-pressed={(picked ?? index) === i}
+              onClick={() => {
+                pauseForInteraction();
+                onShortcut?.();
+                setPicked(i);
+                const top = rail.current?.getBoundingClientRect().top;
+                if (top !== undefined && top > innerHeight * 0.32) {
+                  rail.current?.parentElement?.scrollIntoView({
+                    block: "start",
+                  });
+                }
+                move(i);
+              }}
+            >
+              {icon}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         ref={rail}
         className="rail-track"
@@ -201,7 +234,7 @@ export function HorizontalRail({
       {controls && (
         <div className="rail-controls">
           <span className="rail-progress" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}{" "}
+            {String((picked ?? index) + 1).padStart(2, "0")}{" "}
             <span>/ {String(count).padStart(2, "0")}</span>
           </span>
           <div>

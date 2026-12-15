@@ -89,7 +89,7 @@ export function Guide() {
   useEffect(() => {
     const sections = stops.map(([id]) => document.getElementById(id));
     const controls = document.querySelectorAll<HTMLElement>(
-      ".ticket .go,.start-actions button,.rail-controls,.runway,#scelta",
+      ".ticket,.start-actions button,.rail-controls,.runway,#scelta,.picker,.service-disclosure",
     );
     let frame = 0;
     function update() {
