@@ -2,7 +2,7 @@ export const projects = [
   {
     name: "florame.ai",
     description:
-      "Abbiamo costruito una piattaforma digitale che connette fioristi, clienti e tecnologia, con e-commerce, AI e gestione completa degli ordini.",
+      "Chi compra sceglie il bouquet con l’AI. Il fiorista riceve e gestisce l’ordine nella sua area riservata.",
     tags: ["E-commerce", "AI", "Marketplace", "Ordini"],
     url: "https://florame.ai",
     logo: "/projects/logos/florame.webp",

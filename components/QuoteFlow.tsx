@@ -131,11 +131,10 @@ export default function QuoteFlow({
             </p>
           )}
           <h2 id="success-heading" ref={titleRef} tabIndex={-1}>
-            Richiesta ricevuta.
+            {endpoint ? "Richiesta ricevuta." : "Prova completata."}
           </h2>
           <p>
-            Grazie. Leggeremo quello che ci hai raccontato e ti ricontatteremo
-            per approfondire il progetto.
+            {endpoint ? "Grazie. Ti ricontatteremo per approfondire il progetto." : "Questo modulo è in anteprima. I tuoi dati non sono stati inviati."}
           </p>
           <button
             type="button"

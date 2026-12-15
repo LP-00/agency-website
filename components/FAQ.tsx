@@ -12,11 +12,7 @@ export function FAQ() {
       <div className="container split-layout">
         <div className="sticky-heading">
           <SectionHeading eyebrow="FAQ" id="faq-heading">
-            Le risposte
-            <br />
-            alle domande
-            <br />
-            <strong>più comuni.</strong>
+            Dubbi<br/>a bordo?
           </SectionHeading>
         </div>
         <div className="faq-list">

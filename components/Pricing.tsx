@@ -1,73 +1,103 @@
+"use client";
+import { useState } from "react";
 import { services } from "@/data/services";
 import { SectionHeading } from "./SectionHeading";
 import { QuoteButton } from "./QuoteButton";
-import { WordReveal } from "./WordReveal";
-import { HorizontalRail } from "./HorizontalRail";
+import { useAgency } from "./AgencyProvider";
+import { CountUp } from "./CountUp";
+import { Icon } from "./Icon";
+
+const options = services.filter((s) => s.price);
+const phases = [
+  [30, "Per iniziare"],
+  [20, "Alla prima revisione"],
+  [50, "All’approvazione finale"],
+] as const;
+const euros = new Intl.NumberFormat("it-IT", { useGrouping: "always" });
 export function Pricing() {
+  const { intent } = useAgency();
+  return <Calculator key={intent} initialIntent={intent} />;
+}
+function Calculator({
+  initialIntent: intent,
+}: {
+  initialIntent: string | null;
+}) {
+  const [chosen, setChosen] = useState("");
+  const selected =
+    options.find((s) => s.id === chosen) ??
+    options.find((s) => s.intent === intent) ??
+    options[0];
   return (
     <section
       id="prezzi"
-      className="section dark pricing passo-pricing"
+      className="budget section"
       aria-labelledby="pricing-heading"
     >
       <div className="container">
-        <SectionHeading eyebrow="Pricing" id="pricing-heading">
-          <WordReveal text="Grandi idee." />
+        <SectionHeading id="pricing-heading" eyebrow="Prezzi e pagamenti">
+          Quanto costa
           <br />
-          <em>Prezzi chiari.</em>
+          la tua idea?
         </SectionHeading>
-        <HorizontalRail
-          label="Prezzi e soluzioni"
-          className="price-collection grid-on-desktop"
-          autoplay
-        >
-          {services
-            .filter((s) => s.price)
-            .map((s, i) => (
-              <article
-                className={`price-package price-package-${i}`}
-                key={s.id}
-              >
-                <div className="package-body">
-                  <div className="package-heading">
-                    <span className="eyebrow">
-                      PASSO / {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{s.shortTitle}</h3>
-                    <p>{s.note}</p>
-                  </div>
-                  <div className="package-price">
-                    <span>A partire da</span>
-                    <p>
-                      {s.price}
-                      <span> €</span>
-                    </p>
-                    <small>{s.timing}</small>
-                  </div>
-                  <ul className="package-features">
-                    {s.examples.map((e) => (
-                      <li key={e}>{e}</li>
-                    ))}
-                  </ul>
-                </div>
-                <QuoteButton
-                  className="button-light package-cta"
-                  intent={s.intent}
-                  service={s.title}
-                  arrow
-                >
-                  <span aria-hidden="true">Parliamo del progetto</span>
-                  <span className="sr-only">
-                    Richiedi un preventivo per {s.title}
-                  </span>
-                </QuoteButton>
-              </article>
+        <fieldset>
+          <legend>Scegli il progetto per vedere come pagherai.</legend>
+          {options.map((s) => (
+            <label key={s.id} className="pick-price">
+              <input
+                type="radio"
+                name="estimate"
+                checked={selected === s}
+                onChange={() => setChosen(s.id)}
+              />
+              <span>{s.shortTitle}</span>
+              <strong>da {s.price} €</strong>
+            </label>
+          ))}
+        </fieldset>
+        <div className="ticket" aria-live="polite">
+          <p>{selected.shortTitle}</p>
+          <div className="ticket-total">
+            <span>A partire da</span>
+            <strong>{selected.price} €</strong>
+            <small>{selected.timing}</small>
+          </div>
+          <div className="split-bar" aria-hidden="true">
+            {phases.map(([share]) => (
+              <i key={share} style={{ flex: share }} />
             ))}
-        </HorizontalRail>
-        <p className="pricing-footnote">
-          Ogni progetto ha il suo percorso. Definiamo insieme funzionalità,
-          tempi e prezzo prima di iniziare.
-        </p>
+          </div>
+          <ol className="payment-stages">
+            {phases.map(([share, label]) => (
+              <li key={share}>
+                <CountUp value={share} />
+                <span>{label}</span>
+                <strong>
+                  {euros.format(
+                    (Number(selected.price.replace(".", "")) * share) / 100,
+                  )}{" "}
+                  €
+                </strong>
+              </li>
+            ))}
+          </ol>
+          <p className="fine">
+            Esempio sul prezzo di partenza. Fissiamo il totale prima di
+            iniziare. Puoi concordare il saldo a rate.
+          </p>
+          <QuoteButton
+            className="go"
+            intent={selected.intent}
+            service={selected.title}
+          >
+            <span className="sr-only">
+              Richiedi un preventivo per {selected.title}
+            </span>
+            <span aria-hidden="true">
+              Chiedi il prezzo esatto <Icon name="external" />
+            </span>
+          </QuoteButton>
+        </div>
       </div>
     </section>
   );

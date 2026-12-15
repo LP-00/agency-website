@@ -29,7 +29,7 @@ export const services: Service[] = [
       "Presentazione attività",
       "Richieste e nuovi contatti",
     ],
-    note: "Il tuo primo passo online.",
+    note: "Una pagina per ricevere richieste.",
   },
   {
     id: "website",
@@ -47,7 +47,7 @@ export const services: Service[] = [
       "Cataloghi e portfolio",
       "CMS e contenuti multilingua",
     ],
-    note: "Spazio a tutto quello che fai.",
+    note: "Mostra il catalogo e aggiornalo da te.",
   },
   {
     id: "commerce",
@@ -65,7 +65,7 @@ export const services: Service[] = [
       "Vendita multicanale",
       "Cataloghi, ordini e integrazioni",
     ],
-    note: "Il tuo negozio. Ovunque serva.",
+    note: "Vendi su più canali da un solo negozio.",
   },
   {
     id: "software",
@@ -83,7 +83,7 @@ export const services: Service[] = [
       "Gestione presenze",
       "Automazioni e flussi operativi",
     ],
-    note: "Più tempo per il tuo lavoro.",
+    note: "Turni e prenotazioni nella stessa agenda.",
   },
   {
     id: "ai-app",
@@ -101,7 +101,7 @@ export const services: Service[] = [
       "Analisi e classificazione dati",
       "Generazione e automazione contenuti",
     ],
-    note: "L’intelligenza, dentro il prodotto.",
+    note: "Chiedi all’AI di trovare un dato in mille file.",
   },
   {
     id: "iot",
@@ -119,7 +119,7 @@ export const services: Service[] = [
       "Riconoscimento visivo",
       "Sensori, alert e automazioni",
     ],
-    note: "Il mondo fisico, connesso.",
+    note: "Scorte in esaurimento? Ti avvisa un sensore.",
   },
   {
     id: "other",
@@ -137,6 +137,6 @@ export const services: Service[] = [
       "Esperienze digitali interattive",
       "Strumenti per processi particolari",
     ],
-    note: "Diamo forma alla tua idea.",
+    note: "Colleghiamo gli strumenti che già usi.",
   },
 ];

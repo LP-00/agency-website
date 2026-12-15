@@ -21,14 +21,12 @@ export function Services() {
           eyebrow="Servizi"
           id="services-heading"
         >
-          <WordReveal text="Possiamo realizzare" />
-          <br />
-          <em>tutto!</em>
+          <WordReveal text="Cosa ti serve" /><br/>davvero?
         </SectionHeading>
         <HorizontalRail
           label="Servizi"
           className="service-collection grid-on-desktop"
-          autoplay
+
         >
           {services.map((s, i) => (
             <article className="service-poster" key={s.id}>
@@ -56,7 +54,7 @@ export function Services() {
                   aria-controls={`service-${i}`}
                   onClick={() => setExpanded(expanded === s.id ? null : s.id)}
                 >
-                  <span>Ad esempio</span>
+                  <span>Vedi esempi</span>
                   <Icon name="plus" />
                 </button>
                 <DisclosurePanel
@@ -87,7 +85,7 @@ export function Services() {
           ))}
         </HorizontalRail>
         <a href="#prezzi" className="text-link service-link">
-          Confronta i prezzi <Icon name="arrow" />
+          Calcola i pagamenti <Icon name="arrow" />
         </a>
       </div>
     </section>

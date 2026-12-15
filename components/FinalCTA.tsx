@@ -1,3 +1,4 @@
+import { Pip } from "./Pip";
 import { VERSION } from "@/lib/version";
 import { QuoteButton } from "./QuoteButton";
 import { Brand } from "./Brand";
@@ -15,13 +16,13 @@ export function FinalCTA() {
           <div className="final-copy">
             <p className="eyebrow">Inizia un progetto</p>
             <h2 id="final-heading">
-              <WordReveal text="Hai un progetto" />
+              <WordReveal text="Pronti al" />
               <br />
-              <em className="headline-accent">in mente?</em>
+              decollo?
             </h2>
+            <Pip pose="launch" sizes="(min-width:900px) 32vw, 46vw" />
             <p>
-              Non serve un brief tecnico.{" "}
-              <strong>Raccontaci cosa vuoi ottenere</strong> e partiamo da lì.
+              <strong>Raccontaci cosa vuoi ottenere</strong>. Bastano due righe.
             </p>
           </div>
           <StartProject />

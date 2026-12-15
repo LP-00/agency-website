@@ -36,17 +36,17 @@ test("portfolio uses unframed mobile captures and logos align with project headi
   }
 });
 
-test("vertical wheel scroll passes through service and price rails to the page", async ({ page }) => {
+test("vertical wheel scroll passes through service rail to the page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
-    for (const label of ["Servizi", "Prezzi e soluzioni"]) {
+    for (const label of ["Servizi"]) {
       const rail = page.getByRole("region", { name: label, exact: true });
       await rail.scrollIntoViewIfNeeded();
       if (label === "Servizi") {
-        await rail.getByRole("button", { name: "Ad esempio", exact: true }).first().click();
-        await expect(rail.getByRole("button", { name: "Ad esempio", exact: true }).first()).toHaveAttribute("aria-expanded", "true");
+        await rail.getByRole("button", { name: "Vedi esempi", exact: true }).first().click();
+        await expect(rail.getByRole("button", { name: "Vedi esempi", exact: true }).first()).toHaveAttribute("aria-expanded", "true");
       }
       const box = (await rail.boundingBox())!;
       await page.mouse.move(box.x + 100, Math.max(100, Math.min(600, box.y + 100)));
@@ -68,7 +68,7 @@ test("a vertical finger swipe on each rail scrolls the page", async ({ browser, 
   try {
     await page.goto(baseURL!);
     const session = await context.newCDPSession(page);
-    for (const label of ["Servizi", "Prezzi e soluzioni"]) {
+    for (const label of ["Servizi"]) {
       const rail = page.getByRole("region", { name: label, exact: true });
       await rail.scrollIntoViewIfNeeded();
       const box = (await rail.boundingBox())!;

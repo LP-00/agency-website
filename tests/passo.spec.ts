@@ -1,139 +1,83 @@
 import { test, expect } from "@playwright/test";
 
-test("the studio introduction leads to projects and adapts to a service choice", async ({ page }) => {
-  await page.goto("./");
-  await expect(page.locator("h1")).toContainText("Ogni progetto, un passo avanti.");
-  const art = page.locator(".hero-art img");
-  await art.evaluate((img: HTMLImageElement) => img.decode());
-  await expect(art).toHaveCSS("mask-image", "none");
-  await page.locator('.hero input[value="booking"]').check();
-  await expect(page.locator("h1")).toContainText("Meno passaggi.");
-  await page.locator(".scene-actions a").click();
-  await expect(page).toHaveURL(/#lavori$/);
-});
-
-test("conversation phone stays beside the introduction without covering its CTA", async ({ page }) => {
-  // Measure the settled layout rather than the call artwork's entrance animation.
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const [width, height] of [[375, 812], [390, 844], [430, 932], [600, 960], [767, 1024], [768, 1024], [1440, 900]]) {
-    await page.setViewportSize({ width, height });
-    await page.goto("./#parliamone");
-    await page.evaluate(() => document.fonts.ready);
-    const layout = await page.evaluate(() => {
-      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
-      const eyebrow = box(".call-us .eyebrow");
-      const title = box(".call-us h2");
-      const subtitle = box(".call-us-copy > p:not(.eyebrow)");
-      const art = box(".call-sculpture");
-      const button = box(".call-us .button");
-      return {
-        eyebrowTop: eyebrow.top,
-        titleCenter: title.left + title.width * 0.45,
-        subtitleBottom: subtitle.bottom,
-        artLeft: art.left,
-        artCenterY: art.top + art.height / 2,
-        artBottom: art.bottom,
-        buttonLeft: button.left,
-        buttonRight: button.right,
-        buttonTop: button.top,
-        documentWidth: document.documentElement.scrollWidth,
-      };
-    });
-    expect(layout.documentWidth, `${width}px`).toBe(width);
-    expect(layout.artLeft, `${width}px`).toBeGreaterThan(layout.titleCenter);
-    expect(layout.artCenterY, `${width}px`).toBeGreaterThan(layout.eyebrowTop);
-    expect(layout.artCenterY, `${width}px`).toBeLessThan(layout.subtitleBottom);
-    if (width < 768) {
-      expect(layout.artLeft >= layout.buttonRight || layout.artBottom <= layout.buttonTop + 8, `${width}px CTA`).toBe(true);
-    }
-  }
-});
-
-test("intermediate hero keeps the artwork behind the copy and omits decorative labels", async ({ page }) => {
-  test.setTimeout(90000);
-  for (const width of [600, 640, 700, 767]) {
-    await page.setViewportSize({ width, height: 1024 });
-    for (const intent of ["site", "ecommerce", "booking", "ai-app", "iot", "other"]) {
-      await page.goto(`./?intent=${intent}`);
-      await expect(page.locator(".hero")).toHaveAttribute("data-intent", intent);
-      const layout = await page.evaluate(() => {
-        const title = document.querySelector(".hero-copy h1")!.getBoundingClientRect();
-        const art = document.querySelector(".hero-art")!.getBoundingClientRect();
-        const description = document.querySelector(".hero-description")!.getBoundingClientRect();
-        return {
-          artLeft: art.left,
-          artCenter: art.top + art.height / 2,
-          titleLeft: title.left,
-          titleTop: title.top,
-          titleBottom: title.bottom,
-          descriptionBottom: description.bottom,
-          documentWidth: document.documentElement.scrollWidth,
-        };
-      });
-      expect(layout.artLeft, `${width}px ${intent}`).toBeLessThan(layout.titleLeft);
-      expect(layout.artCenter, `${width}px ${intent}`).toBeGreaterThan(layout.titleTop);
-      expect(layout.artCenter, `${width}px ${intent}`).toBeLessThan(layout.descriptionBottom);
-      expect(layout.documentWidth, `${width}px ${intent}`).toBe(width);
-      await expect(page.locator(".hero-art-caption, .hero-mobile-caption, .hero-art-orbit")).toHaveCount(0);
-    }
-  }
-  await expect(page.locator("#form .start-choice")).toHaveCount(7);
-  await expect(page.getByText("Non so ancora", { exact: true })).toHaveCount(0);
-});
-
-test("mobile hero fits the first viewport for every service intent", async ({
+test("Pip jumps, opens its section guide and navigates to the estimate", async ({
   page,
 }) => {
-  test.setTimeout(90000);
+  await page.goto("./");
+  await expect(page.locator("h1")).toHaveText("Un passo nel futuro.");
+  await page.getByRole("button", { name: "Fai saltare Pip" }).click();
+  await expect(page.locator(".boing img")).toBeVisible();
+  await page.locator(".runway a").click();
+  await expect(page).toHaveURL(/#lavori$/);
+  await page.locator(".pip-dock").click();
+  await page.getByRole("link", { name: "Calcola le tranche" }).click();
+  await expect(page).toHaveURL(/#prezzi$/);
+  await expect(page.locator(".ticket")).toBeInViewport();
+});
+test("Pip and the first action fit phones and tablets for every intent", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [width, height] of [
+    [320, 650],
     [375, 812],
     [390, 844],
     [430, 932],
+    [768, 1024],
+    [800, 900],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const intent of [
+    await page.goto("./");
+    await page.evaluate(() => document.fonts.ready);
+    for (const id of [
       "site",
       "ecommerce",
       "booking",
-      "ai-app",
       "iot",
+      "ai-app",
       "other",
     ]) {
-      await page.goto(`./?intent=${intent}`);
-      await expect(page.locator(".hero")).toHaveAttribute("data-intent", intent);
-      const layout = await page.evaluate(() => {
-        const hero = document.querySelector(".hero")!.getBoundingClientRect();
-        const choices = document.querySelector(".intent-options")!.getBoundingClientRect();
-        return {
-          heroBottom: hero.bottom,
-          choicesBottom: choices.bottom,
-          documentWidth: document.documentElement.scrollWidth,
-        };
-      });
-      expect(layout.heroBottom, `${width}px ${intent}`).toBeLessThanOrEqual(height);
-      expect(layout.documentWidth, `${width}px ${intent}`).toBe(width);
-      expect(layout.choicesBottom).toBeLessThanOrEqual(height);
+      await page.locator('.lift input[value="' + id + '"]').check();
+      await page.evaluate(() => scrollTo(0, 0));
+      const [art, cta, headline] = await Promise.all(
+        [".jumper img", ".runway", "h1"].map((s) =>
+          page.locator(s).boundingBox(),
+        ),
+      );
+      expect(art!.width).toBeGreaterThan(200);
+      expect(art!.x + art!.width).toBeLessThanOrEqual(width);
+      if (width < 800)
+        expect(art!.y).toBeGreaterThan(headline!.y + headline!.height);
+      expect(cta!.y + cta!.height, width + " " + id).toBeLessThanOrEqual(
+        height,
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
     }
   }
 });
-
 test("service visuals stay descriptive and the footer links back to the hero", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./?intent=ai-app");
-  await expect(page.locator('.hero[data-intent="ai-app"] .hero-art img')).toHaveAttribute(
-    "src",
-    /ascent-\d+\.webp$/,
-  );
-  await expect(page.locator(".hero-art-caption, .hero-mobile-caption, .hero-art-orbit")).toHaveCount(0);
-  const selector = await page.locator(".intent-hero .intent-option").first().evaluate((el) => {
-    const icon = el.querySelector(".intent-glyph")!;
-    return {
-      fontSize: parseFloat(getComputedStyle(el).fontSize),
-      iconWidth: icon.getBoundingClientRect().width,
-    };
-  });
+  await expect(
+    page.locator('.hero[data-intent="ai-app"] .jumper img'),
+  ).toHaveAttribute("src", /pip-\d+\.webp$/);
+  await expect(
+    page.locator(".hero-art-caption, .hero-mobile-caption, .hero-art-orbit"),
+  ).toHaveCount(0);
+  const selector = await page
+    .locator(".intent-hero .intent-option")
+    .first()
+    .evaluate((el) => {
+      const icon = el.querySelector(".intent-glyph")!;
+      return {
+        fontSize: parseFloat(getComputedStyle(el).fontSize),
+        iconWidth: icon.getBoundingClientRect().width,
+      };
+    });
   expect(selector.fontSize).toBeGreaterThanOrEqual(13);
   expect(selector.iconWidth).toBeGreaterThanOrEqual(19);
   for (const [index, image] of [
@@ -142,12 +86,14 @@ test("service visuals stay descriptive and the footer links back to the hero", a
     [5, "iot-v6"],
     [6, "other-v6"],
   ] as const) {
-    await expect(page.locator(".service-poster .service-art img").nth(index)).toHaveAttribute(
-      "src",
-      new RegExp(`${image}\\.webp$`),
-    );
+    await expect(
+      page.locator(".service-poster .service-art img").nth(index),
+    ).toHaveAttribute("src", new RegExp(`${image}\\.webp$`));
   }
-  await expect(page.locator(".footer-brand")).toHaveAttribute("href", "#inizio");
+  await expect(page.locator(".footer-brand")).toHaveAttribute(
+    "href",
+    "#inizio",
+  );
 });
 
 test("project starter validates and carries service and brief into the contact step", async ({
@@ -181,11 +127,18 @@ test("seven services, six stated prices and payment terms agree; rails support k
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await expect(page.locator(".service-poster")).toHaveCount(7);
-  await expect(page.locator(".price-package")).toHaveCount(6);
+  await expect(page.locator(".pick-price")).toHaveCount(6);
   const prices = ["1.200", "4.500", "8.500", "7.500", "10.000", "10.000"];
   for (const [i, price] of prices.entries()) {
     await expect(page.locator(".service-from").nth(i)).toContainText(price);
-    await expect(page.locator(".package-price p").nth(i)).toContainText(price);
+    await page.locator(".pick-price").nth(i).click();
+    await expect(page.locator(".ticket-total strong")).toContainText(price);
+    const amounts = await page
+      .locator(".payment-stages li strong")
+      .allTextContents();
+    expect(amounts.map((v) => Number(v.replace(/\D/g, "")))).toEqual(
+      [0.3, 0.2, 0.5].map((r) => Number(price.replace(".", "")) * r),
+    );
   }
   await expect(page.locator(".service-poster").last()).toContainText(
     "Tanto altro",
@@ -298,23 +251,33 @@ test("portfolio supports mouse dragging without opening project links", async ({
     .toBeGreaterThan(100);
   expect(popups).toHaveLength(0);
   await expect(page.locator("#work-heading")).toHaveText(
-    /Cosa abbiamo già\s*costruito quest’anno\./,
+    /Dal vivo è\s*ancora meglio\./,
     { useInnerText: false },
   );
 });
 
-test("portfolio stops after manual scrolling and resumes after ten seconds", async ({ page }) => {
+test("portfolio stops after manual scrolling and resumes after ten seconds", async ({
+  page,
+}) => {
   test.setTimeout(35_000);
   await page.goto("./");
   const rail = page.getByRole("region", { name: "Galleria florame.ai" });
   await rail.scrollIntoViewIfNeeded();
-  await expect.poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 7000 }).toBeGreaterThan(100);
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 7000 })
+    .toBeGreaterThan(100);
   await rail.focus();
   await page.keyboard.press("ArrowRight");
-  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(400);
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(400);
   await page.waitForTimeout(3800);
   const stopped = await rail.evaluate((el) => el.scrollLeft);
   await page.waitForTimeout(1200);
-  expect(Math.abs((await rail.evaluate((el) => el.scrollLeft)) - stopped)).toBeLessThan(3);
-  await expect.poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 8500 }).toBeGreaterThan(stopped + 100);
+  expect(
+    Math.abs((await rail.evaluate((el) => el.scrollLeft)) - stopped),
+  ).toBeLessThan(3);
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft), { timeout: 8500 })
+    .toBeGreaterThan(stopped + 100);
 });

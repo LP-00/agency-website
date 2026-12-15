@@ -31,6 +31,7 @@ export function HorizontalRail({
   );
   const suppressClick = useRef(false);
   const [index, setIndex] = useState(0);
+  const [atEnd, setAtEnd] = useState(false);
   const count = Children.count(children);
   const pauseForInteraction = useCallback(() => {
     resumeAt.current = Date.now() + 10_000;
@@ -115,6 +116,18 @@ export function HorizontalRail({
         nearest = i;
       }
     });
+    const end =
+      el.scrollLeft > 0 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+    setAtEnd(end);
+    if (end) {
+      // The final slide can be flush right without reaching the left edge.
+      nearest = Array.from(el.children).findIndex(
+        (child) =>
+          (child as HTMLElement).offsetLeft - first.offsetLeft >=
+          el.scrollLeft - 2,
+      );
+      if (nearest < 0) nearest = count - 1;
+    }
     current.current = nearest;
     setIndex(nearest);
   }
@@ -206,7 +219,7 @@ export function HorizontalRail({
             <button
               className="icon-button"
               aria-label={`Successivo: ${label}`}
-              disabled={index === count - 1}
+              disabled={atEnd || index === count - 1}
               onClick={() => {
                 pauseForInteraction();
                 move(index + 1);

@@ -88,10 +88,10 @@ test("full quote flow, validation, back navigation, focus containment and demo s
     .getByRole("button", { name: "Richiedi il preventivo", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Richiesta ricevuta." }),
+    page.getByRole("heading", { name: "Prova completata." }),
   ).toBeVisible();
   await expect(page.getByText(/nessuna richiesta inviata/)).toBeVisible();
-  await page.screenshot({ path: "qa/final/390-success.png" });
+  await page.screenshot({ path: "test-results/390-success.png" });
   await page.getByRole("button", { name: "Vedi i nostri lavori" }).click();
   await expect(dialog).toHaveCount(0);
   await opener.click();
@@ -132,6 +132,7 @@ test("menu, service disclosures, FAQ, carousel and price selection", async ({
     .poll(() => gallery.evaluate((el) => el.scrollLeft))
     .toBeGreaterThan(100);
   await expect(gallery.locator('img[src*="florame-fiorista"]')).toHaveCount(1);
+  await page.locator(".pick-price").filter({hasText:"E-commerce"}).click();
   await page
     .getByRole("button", {
       name: "Richiedi un preventivo per E-commerce",
@@ -144,6 +145,8 @@ test("menu, service disclosures, FAQ, carousel and price selection", async ({
 });
 
 test("accessibility: page and every funnel step", async ({ page }) => {
+  // Include all below-fold content at full opacity, even before scrolling.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await page.addScriptTag({
     path: path.resolve("node_modules/axe-core/axe.min.js"),

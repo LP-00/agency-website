@@ -72,7 +72,7 @@ for (const [width, height] of viewports) {
       "lavori",
       "approccio",
       "servizi",
-      "parliamone",
+      "scelta",
       "prezzi",
       "faq",
       "preventivo",
@@ -83,7 +83,7 @@ for (const [width, height] of viewports) {
           path: `qa/${pass}/${width}-${id}.png`,
           caret: "initial",
         });
-    for (const name of ["process", "payment"])
+    for (const name of ["desk", "ticket"])
       await page
         .locator(`.${name}`)
         .screenshot({

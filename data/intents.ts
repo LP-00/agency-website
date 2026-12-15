@@ -6,7 +6,7 @@ export const intents = [
     visual: "website-v3",
     headline: ["Il tuo sito.", "Un nuovo", "inizio."],
     description:
-      "Ripensiamo design, contenuti e funzionalità per dare al tuo business il sito che merita.",
+      "Dal sito vetrina al catalogo completo, aiutiamo chi ti cerca a capire cosa fai e a contattarti.",
   },
   {
     id: "ecommerce",
@@ -15,7 +15,7 @@ export const intents = [
     longLabel: "Un e-commerce",
     headline: ["Il tuo negozio.", "Anche", "online."],
     description:
-      "E-commerce curati in ogni dettaglio, dal primo prodotto al completamento dell’ordine.",
+      "Metti in vendita i tuoi prodotti e gestisci ordini, pagamenti e disponibilità in un unico posto.",
   },
   {
     id: "booking",
@@ -33,7 +33,7 @@ export const intents = [
     visual: "ai-app-v6",
     headline: ["La tua app.", "L’AI, al tuo", "servizio."],
     description:
-      "Web app su misura con AI avanzata, per semplificare processi e dare forma a nuovi servizi.",
+      "Cerca nei documenti, confronta offerte o prepara risposte ai clienti con un assistente AI su misura.",
   },
   {
     id: "iot",

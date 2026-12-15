@@ -374,7 +374,7 @@ mark {
 .hero-copy h1 .headline-accent::after {
   animation: underline-in 600ms var(--ease-out) both;
 }
-.reveal-ready {
+.reveal-ready.is-revealed {
   transition:
     opacity 550ms var(--ease-out) var(--reveal-delay, 0ms),
     translate 550ms var(--ease-out) var(--reveal-delay, 0ms);

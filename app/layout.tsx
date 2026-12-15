@@ -5,6 +5,8 @@ import "./globals.css";
 import "./polish.css";
 import "./passo.css";
 import "./studio.css";
+import "./lift.css";
+const display = localFont({src:"../public/fonts/bricolage.woff2",variable:"--display",weight:"200 800",display:"swap"});
 
 const manrope = localFont({
   src: "../public/fonts/manrope-latin-variable.woff2",
@@ -35,13 +37,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0A0B0B",
+  themeColor: "#b1a7ff",
 };
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={manrope.variable}>
+    <html lang="it" className={manrope.variable+" "+display.variable}>
       <body>
         <a href="#contenuto" className="skip-link">
           Vai al contenuto

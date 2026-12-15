@@ -16,9 +16,7 @@ export function SelectedWork() {
     >
       <div className="container">
         <SectionHeading eyebrow="I nostri progetti" id="work-heading">
-          <WordReveal text="Cosa abbiamo già" />
-          <br />
-          <strong>costruito quest’anno.</strong>
+          <WordReveal text="Dal vivo è" /><br/>ancora meglio.
         </SectionHeading>
         <div className="project-list">
           {projects.map((project) => (

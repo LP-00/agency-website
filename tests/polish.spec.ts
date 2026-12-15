@@ -65,7 +65,7 @@ test("motion respects preference changes; 3D assets load; closed disclosures are
   await expect(page.locator("#service-0")).not.toHaveAttribute("inert", "");
   expect(
     await page
-      .locator(".signature-route path")
+      .locator(".jumper img")
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe("none");

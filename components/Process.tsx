@@ -1,36 +1,52 @@
-import { MotionSignature } from "./MotionSignature";
 import { SectionHeading } from "./SectionHeading";
+import { Pip } from "./Pip";
+import { Icon } from "./Icon";
 const steps = [
-  ["Raccontaci cosa vuoi fare", "Compila il breve questionario."],
-  ["Ne parliamo insieme", "Una call per capire obiettivi e funzionalità."],
-  ["Ricevi la proposta", "Definiamo lavoro, tempi e prezzo."],
-  ["Progettiamo", "Struttura, esperienza e design."],
-  ["Sviluppiamo", "Trasformiamo il progetto in un prodotto funzionante."],
-  ["Rivediamo insieme", "Completiamo le revisioni."],
-  ["Andiamo online", "Il progetto diventa operativo."],
-];
+  [
+    "file",
+    "Tu porti il problema.",
+    "In una prima call capiamo dove perdi tempo o clienti. Ricevi una proposta con tempi e prezzo prima di decidere.",
+  ],
+  [
+    "revision",
+    "Proviamo la soluzione.",
+    "Disegniamo le schermate, sviluppiamo le funzioni e le proviamo con te. Le revisioni concordate sono incluse.",
+  ],
+  [
+    "key",
+    "Le chiavi sono tue.",
+    "Andiamo online dopo la tua approvazione. Al saldo ti consegniamo il progetto, senza canoni obbligatori per tenerlo.",
+  ],
+] as const;
 export function Process() {
   return (
-    <section className="section process" aria-labelledby="process-heading">
-      <div className="container split-layout">
-        <div className="sticky-heading">
-          <SectionHeading eyebrow="Come funziona" id="process-heading">
-            Dall’idea
+    <section
+      className="process section"
+      id="approccio"
+      aria-labelledby="process-heading"
+    >
+      <div className="container">
+        <div className="mission">
+          <SectionHeading eyebrow="Il metodo" id="process-heading">
+            Dal primo
             <br />
-            alla <strong>pubblicazione.</strong>
+            «e se…»
+            <br />
+            al lancio.
           </SectionHeading>
-          <MotionSignature variant="process" />
+          <div className="desk">
+            <Pip pose="work" sizes="(min-width:800px) 28vw, 46vw" />
+          </div>
         </div>
-        <ol className="process-list">
-          {steps.map(([title, description], index) => (
+        <ol>
+          {steps.map(([icon, title, copy], i) => (
             <li key={title}>
-              <span className="step-number" aria-hidden="true">
-                0{index + 1}
-              </span>
               <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <Icon name={icon} />
+                <span>0{i + 1}</span>
               </div>
+              <h3>{title}</h3>
+              <p>{copy}</p>
             </li>
           ))}
         </ol>

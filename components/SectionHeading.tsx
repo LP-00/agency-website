@@ -1,3 +1,4 @@
+import { Spark } from "./Pip";
 export function SectionHeading({
   eyebrow,
   children,
@@ -9,7 +10,7 @@ export function SectionHeading({
 }) {
   return (
     <div className="section-heading">
-      <p className="eyebrow"><Steps />{eyebrow}</p>
+      <p className="eyebrow"><Spark />{eyebrow}</p>
       <h2 id={id}>{children}</h2>
     </div>
   );
